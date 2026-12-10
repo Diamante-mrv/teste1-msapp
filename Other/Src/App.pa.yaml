@@ -1,0 +1,77 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    Formulas: |-
+      =fxAplicarFiltros(
+          busca: Text,
+          grupo: Text,
+          status: Text,
+          curva: Text
+      ): Table =
+      Filter(
+          ALM_Produto,
+          (
+              IsBlank(busca) ||
+              StartsWith(Title, busca) ||
+              StartsWith(CodigoSAP, busca)
+          ) &&
+          (
+              grupo = "Todos" ||
+              GpMercadoria = grupo
+          ) &&
+          (
+              status = "Todos" ||
+              StatusEstoque = status
+          ) &&
+          (
+              curva = "Todos" ||
+              CurvaABC = curva
+          )
+      )
+    OnStart: |+
+      =// 1. Busca o usuário logado
+      Set(
+          varUsuarioLogado,
+          LookUp(
+              ALM_Usuarios,
+              Email = User().Email && Ativo = true
+          )
+      );
+
+      // 2. Define o perfil
+      Set(varPerfil, varUsuarioLogado.Perfil.Value);
+
+      // 3. Flags de permissão
+      Set(
+          varIsAdmin,
+          varPerfil = "AcessoTotal" || varPerfil = "Admin"
+      );
+      Set(
+          varIsAcessoTotal,
+          varPerfil = "AcessoTotal"
+      );
+
+      // 4. Carrega coleções globais
+      ClearCollect(
+          colProdutos,
+          Filter(ALM_Produtos, Ativo = true)
+      );
+      ClearCollect(
+          colFornecedores,
+          Filter(ALM_Fornecedores, Ativo = true)
+      );
+      ClearCollect(
+          colAlertasEstoque,
+          Filter(
+              ALM_Produtos,
+              EstoqueAtual <= EstoqueMinimo && Ativo = true
+          )
+      );
+    Theme: =PowerAppsTheme

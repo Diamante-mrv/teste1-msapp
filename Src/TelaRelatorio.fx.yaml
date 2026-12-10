@@ -1,0 +1,623 @@
+TelaRelatorio As screen:
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =If(!varIsAdmin, Navigate(TelaAcessoNegado, ScreenTransition.Fade));
+        Set(varMenu,"Relatórios");
+        UpdateContext({varAbaRelatorio:"Estoque"});
+        Concurrent(
+            Refresh(ALM_Produtos),
+            Refresh(ALM_Movimentacoes),
+            Refresh(ALM_Pedidos),
+            Refresh(ALM_Fornecedores),
+            Refresh(ALM_Romaneio)
+        );
+        ClearCollect(colRelProdutos,ALM_Produtos);
+        ClearCollect(colRelMovimentacoes,SortByColumns(ALM_Movimentacoes,"DataMovimentacao",SortOrder.Descending));
+        ClearCollect(colRelPedidos,SortByColumns(ALM_Pedidos,"DataPedido",SortOrder.Descending));
+        ClearCollect(colRelFornecedores,ALM_Fornecedores);
+        ClearCollect(colRelRomaneio,SortByColumns(ALM_Romaneio,"DataConferencia",SortOrder.Descending));
+        Reset(ddPeriodoRelatorio);
+        Reset(txtBuscaRelatorio)
+
+    retCabecalhoRelatorio As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =1
+
+    txtHubRelatorio As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =38
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =52
+        Y: =5
+        ZIndex: =2
+
+    txtTituloRelatorio As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =19
+        Text: ="Relatórios"
+        Width: =220
+        Y: =43
+        ZIndex: =3
+
+    txtUsuarioRelatorio As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =13
+        Text: =User().FullName
+        Width: =300
+        X: =Parent.Width-325
+        Y: =18
+        ZIndex: =4
+
+    txtPerfilRelatorio As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#DFF6DD")
+        Height: =24
+        Size: =11
+        Text: =Coalesce(varPerfil,"Perfil não identificado")
+        Width: =300
+        X: =Parent.Width-325
+        Y: =47
+        ZIndex: =5
+
+    retLateralRelatorio As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =Color.White
+        Height: =Parent.Height-90
+        Width: =220
+        Y: =90
+        ZIndex: =6
+
+    sidebarRelatorio As groupContainer.verticalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height-180
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutMode: =LayoutMode.Auto
+        PaddingLeft: =8
+        PaddingRight: =8
+        PaddingTop: =12
+        Width: =220
+        Y: =90
+        ZIndex: =7
+        btInicioRelatorio As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Início"); Navigate(TelaInicialAlmoxarifado,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏠 Início"
+            Width: =200
+        btEstoqueRelatorio As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Estoque"); Navigate(TelaEstoque,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📦 Estoque"
+            Width: =200
+        btBaixaRelatorio As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Baixa"); Navigate(TelaBaixa,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📤 Baixa"
+            Width: =200
+        btPedidosRelatorio As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Pedidos"); Navigate(TelaPedidos,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📝 Pedidos"
+            Width: =200
+        btRomaneioRelatorio As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Romaneio"); Navigate(TelaRomaneio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📄 Romaneio"
+            Width: =200
+        btFornecedoresRelatorio As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Fornecedores"); Navigate(TelaFornecedores,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏢 Fornecedores"
+            Width: =200
+        btRelatorioAtual As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#107C10")
+            Fill: =ColorValue("#E8F5E9")
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            PaddingLeft: =20
+            Text: ="📊 Relatórios"
+            Width: =200
+
+    cntAcoesRelatorio As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =76
+        Width: =Parent.Width-260
+        X: =240
+        Y: =105
+        ZIndex: =8
+        txtResumoRelatorio As modernText:
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            Size: =18
+            Text: ="Painel gerencial do almoxarifado"
+            Width: =420
+            X: =20
+            Y: =10
+        txtAtualizacaoRelatorio As modernText:
+            Color: =ColorValue("#605E5C")
+            Height: =22
+            Size: =10
+            Text: ="Atualizado em " & Text(Now(),"[$-pt-BR]dd/mm/yyyy HH:mm")
+            Width: =300
+            X: =20
+            Y: =40
+        ddPeriodoRelatorio As modernDropdown:
+            DefaultSelectedItems: =[{Value:"30 dias"}]
+            Height: =38
+            ItemDisplayText: =ThisItem.Value
+            Items: =Table({Value:"Hoje"},{Value:"7 dias"},{Value:"30 dias"},{Value:"Todos"})
+            Width: =145
+            X: =Parent.Width-410
+            Y: =19
+        btAtualizarRelatorio As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="ArrowSync"
+            OnSelect: |-
+                =Concurrent(
+                    Refresh(ALM_Produtos),Refresh(ALM_Movimentacoes),Refresh(ALM_Pedidos),Refresh(ALM_Fornecedores),Refresh(ALM_Romaneio)
+                );
+                ClearCollect(colRelProdutos,ALM_Produtos);
+                ClearCollect(colRelMovimentacoes,SortByColumns(ALM_Movimentacoes,"DataMovimentacao",SortOrder.Descending));
+                ClearCollect(colRelPedidos,SortByColumns(ALM_Pedidos,"DataPedido",SortOrder.Descending));
+                ClearCollect(colRelFornecedores,ALM_Fornecedores);
+                ClearCollect(colRelRomaneio,SortByColumns(ALM_Romaneio,"DataConferencia",SortOrder.Descending));
+                Notify("Relatórios atualizados.",NotificationType.Success)
+            Text: ="Atualizar"
+            Width: =120
+            X: =Parent.Width-250
+            Y: =19
+        btExportarRelatorio As modernButton:
+            BasePaletteColor: =ColorValue("#107C10")
+            Height: =38
+            Icon: ="ArrowDownload"
+            OnSelect: =Notify("Conecte um fluxo do Power Automate ao botão para exportar Excel ou PDF.",NotificationType.Information)
+            Text: ="Exportar"
+            Width: =110
+            X: =Parent.Width-120
+            Y: =19
+
+    cntKpisRelatorio As groupContainer.horizontalAutoLayoutContainer:
+        Height: =92
+        LayoutGap: =12
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width-260
+        X: =240
+        Y: =194
+        ZIndex: =9
+        cardProdutosRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =190
+            lblProdutosRelatorio As label:
+                Text: ="Produtos ativos"
+                X: =14
+                Y: =7
+            valProdutosRelatorio As label:
+                Color: =ColorValue("#107C10")
+                FontWeight: =FontWeight.Bold
+                Size: =21
+                Text: =Text(CountRows(Filter(colRelProdutos,Ativo=true)),"[$-pt-BR]#,##0")
+                X: =14
+                Y: =39
+        cardCriticosRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =190
+            lblCriticosRelatorio As label:
+                Text: ="Estoque crítico"
+                X: =14
+                Y: =7
+            valCriticosRelatorio As label:
+                Color: =ColorValue("#C50F1F")
+                FontWeight: =FontWeight.Bold
+                Size: =21
+                Text: =Text(CountRows(Filter(colRelProdutos,Ativo=true && EstoqueAtual<=EstoqueMinimo)),"[$-pt-BR]#,##0")
+                X: =14
+                Y: =39
+        cardPedidosRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =190
+            lblPedidosRelatorio As label:
+                Text: ="Pedidos pendentes"
+                X: =14
+                Y: =7
+            valPedidosRelatorio As label:
+                Color: =ColorValue("#FF8C00")
+                FontWeight: =FontWeight.Bold
+                Size: =21
+                Text: =Text(CountRows(Filter(colRelPedidos,StatusPedido.Value<>"Entregue" && StatusPedido.Value<>"Cancelado")),"[$-pt-BR]#,##0")
+                X: =14
+                Y: =39
+        cardFornecedoresRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =190
+            lblFornecedoresRelatorio As label:
+                Text: ="Fornecedores ativos"
+                X: =14
+                Y: =7
+            valFornecedoresRelatorio As label:
+                Color: =ColorValue("#0078D4")
+                FontWeight: =FontWeight.Bold
+                Size: =21
+                Text: =Text(CountRows(Filter(colRelFornecedores,Ativo=true)),"[$-pt-BR]#,##0")
+                X: =14
+                Y: =39
+        cardAcuracidadeRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =210
+            lblAcuracidadeRelatorio As label:
+                Text: ="Acuracidade"
+                X: =14
+                Y: =7
+            valAcuracidadeRelatorio As label:
+                Color: =If(IsEmpty(colRelRomaneio),ColorValue("#107C10"),If(CountRows(Filter(colRelRomaneio,Divergencia=0))/CountRows(colRelRomaneio)>=0.95,ColorValue("#107C10"),ColorValue("#C50F1F")))
+                FontWeight: =FontWeight.Bold
+                Size: =21
+                Text: =If(IsEmpty(colRelRomaneio),"100%",Text(CountRows(Filter(colRelRomaneio,Divergencia=0))/CountRows(colRelRomaneio),"[$-pt-BR]0.00%"))
+                Width: =150
+                X: =14
+                Y: =39
+
+    cntFinanceiroRelatorio As groupContainer.horizontalAutoLayoutContainer:
+        Height: =82
+        LayoutGap: =12
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width-260
+        X: =240
+        Y: =298
+        ZIndex: =10
+        cardValorEstoqueRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =330
+            lblValorEstoqueRelatorio As label:
+                Text: ="Valor estimado do estoque"
+                Width: =250
+                X: =14
+                Y: =6
+            valValorEstoqueRelatorio As label:
+                Color: =ColorValue("#107C10")
+                FontWeight: =FontWeight.Bold
+                Size: =18
+                Text: =Text(Sum(colRelProdutos,Coalesce(EstoqueAtual,0)*Coalesce(ValorUnitario,0)),"[$-pt-BR]R$ #,##0.00")
+                Width: =290
+                X: =14
+                Y: =35
+        cardValorComprasRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =330
+            lblValorComprasRelatorio As label:
+                Text: ="Valor total dos pedidos"
+                Width: =250
+                X: =14
+                Y: =6
+            valValorComprasRelatorio As label:
+                Color: =ColorValue("#0078D4")
+                FontWeight: =FontWeight.Bold
+                Size: =18
+                Text: =Text(Sum(colRelPedidos,Coalesce(ValorTotal,0)),"[$-pt-BR]R$ #,##0.00")
+                Width: =290
+                X: =14
+                Y: =35
+        cardMovimentosPeriodoRelatorio As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =330
+            lblMovimentosPeriodoRelatorio As label:
+                Text: ="Movimentações no período"
+                Width: =250
+                X: =14
+                Y: =6
+            valMovimentosPeriodoRelatorio As label:
+                Color: =ColorValue("#605E5C")
+                FontWeight: =FontWeight.Bold
+                Size: =18
+                Text: |-
+                    =Text(
+                        CountRows(
+                            Filter(
+                                colRelMovimentacoes,
+                                ddPeriodoRelatorio.Selected.Value="Todos" ||
+                                (ddPeriodoRelatorio.Selected.Value="Hoje" && DateValue(DataMovimentacao)=Today()) ||
+                                (ddPeriodoRelatorio.Selected.Value="7 dias" && DataMovimentacao>=DateAdd(Today(),-7,TimeUnit.Days)) ||
+                                (ddPeriodoRelatorio.Selected.Value="30 dias" && DataMovimentacao>=DateAdd(Today(),-30,TimeUnit.Days))
+                            )
+                        ),"[$-pt-BR]#,##0"
+                    )
+                Width: =290
+                X: =14
+                Y: =35
+
+    cntAbasRelatorio As groupContainer.horizontalAutoLayoutContainer:
+        Height: =42
+        LayoutGap: =8
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width-260
+        X: =240
+        Y: =393
+        ZIndex: =11
+        btAbaEstoqueRelatorio As modernButton:
+            Appearance: =If(varAbaRelatorio="Estoque",'ButtonCanvas.Appearance'.Primary,'ButtonCanvas.Appearance'.Secondary)
+            OnSelect: =UpdateContext({varAbaRelatorio:"Estoque"}); Reset(txtBuscaRelatorio)
+            Text: ="Estoque crítico"
+            Width: =170
+        btAbaMovimentacoesRelatorio As modernButton:
+            Appearance: =If(varAbaRelatorio="Movimentações",'ButtonCanvas.Appearance'.Primary,'ButtonCanvas.Appearance'.Secondary)
+            OnSelect: =UpdateContext({varAbaRelatorio:"Movimentações"}); Reset(txtBuscaRelatorio)
+            Text: ="Movimentações"
+            Width: =170
+        btAbaPedidosRelatorio As modernButton:
+            Appearance: =If(varAbaRelatorio="Pedidos",'ButtonCanvas.Appearance'.Primary,'ButtonCanvas.Appearance'.Secondary)
+            OnSelect: =UpdateContext({varAbaRelatorio:"Pedidos"}); Reset(txtBuscaRelatorio)
+            Text: ="Pedidos"
+            Width: =150
+        btAbaConferenciaRelatorio As modernButton:
+            Appearance: =If(varAbaRelatorio="Conferência",'ButtonCanvas.Appearance'.Primary,'ButtonCanvas.Appearance'.Secondary)
+            OnSelect: =UpdateContext({varAbaRelatorio:"Conferência"}); Reset(txtBuscaRelatorio)
+            Text: ="Conferência"
+            Width: =160
+
+    txtBuscaRelatorio As modernTextInput:
+        Appearance: =Appearance.FilledDarker
+        Height: =36
+        Placeholder: ="Buscar na aba selecionada..."
+        TriggerOutput: =TriggerOutput.Keypress
+        Width: =360
+        X: =Parent.Width-380
+        Y: =396
+        ZIndex: =12
+
+    "galEstoqueRelatorio As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        Height: =Parent.Height-455
+        Items: =SortByColumns(Filter(colRelProdutos,Ativo=true && EstoqueAtual<=EstoqueMinimo && (IsBlank(txtBuscaRelatorio.Value) || StartsWith(Título,Trim(txtBuscaRelatorio.Value)) || StartsWith(CodigoSAP,Trim(txtBuscaRelatorio.Value)))),"EstoqueAtual",SortOrder.Ascending)
+        Layout: =Layout.Vertical
+        TemplatePadding: =5
+        TemplateSize: =86
+        Visible: =varAbaRelatorio="Estoque"
+        Width: =Parent.Width-260
+        X: =240
+        Y: =445
+        ZIndex: =13
+        retItemEstoqueRelatorio As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight-4
+            Width: =Parent.TemplateWidth
+        lblProdutoEstoqueRelatorio As label:
+            FontWeight: =FontWeight.Bold
+            Text: =Coalesce(ThisItem.Título,"Produto sem nome")
+            Width: =470
+            X: =18
+            Y: =8
+        lblSapEstoqueRelatorio As label:
+            Color: =ColorValue("#605E5C")
+            Text: ="SAP: " & Coalesce(ThisItem.CodigoSAP,"-") & " · " & Coalesce(ThisItem.UnidadeMedida.Value,"-")
+            Width: =470
+            X: =18
+            Y: =36
+        lblNivelEstoqueRelatorio As label:
+            Align: =Align.Right
+            FontWeight: =FontWeight.Bold
+            Text: ="Atual: " & Text(Coalesce(ThisItem.EstoqueAtual,0),"[$-pt-BR]#,##0.##") & " · Mín.: " & Text(Coalesce(ThisItem.EstoqueMinimo,0),"[$-pt-BR]#,##0.##")
+            Width: =300
+            X: =Parent.TemplateWidth-330
+            Y: =18
+        badgeStatusEstoqueRelatorio As modernBadge:
+            BasePaletteColor: =ColorValue("#C50F1F")
+            Content: =Coalesce(ThisItem.Status.Value,"Crítico")
+            Width: =125
+            X: =Parent.TemplateWidth-470
+            Y: =18
+
+    "galMovimentacoesRelatorio As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        Height: =Parent.Height-455
+        Items: |-
+            =FirstN(
+                Filter(
+                    colRelMovimentacoes,
+                    (IsBlank(txtBuscaRelatorio.Value) || StartsWith(Coalesce(ProdutoID.Value,Produto,Título),Trim(txtBuscaRelatorio.Value))),
+                    ddPeriodoRelatorio.Selected.Value="Todos" ||
+                    (ddPeriodoRelatorio.Selected.Value="Hoje" && DateValue(DataMovimentacao)=Today()) ||
+                    (ddPeriodoRelatorio.Selected.Value="7 dias" && DataMovimentacao>=DateAdd(Today(),-7,TimeUnit.Days)) ||
+                    (ddPeriodoRelatorio.Selected.Value="30 dias" && DataMovimentacao>=DateAdd(Today(),-30,TimeUnit.Days))
+                ),50
+            )
+        Layout: =Layout.Vertical
+        TemplatePadding: =5
+        TemplateSize: =86
+        Visible: =varAbaRelatorio="Movimentações"
+        Width: =Parent.Width-260
+        X: =240
+        Y: =445
+        ZIndex: =14
+        retItemMovRelatorio As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight-4
+            Width: =Parent.TemplateWidth
+        lblProdutoMovRelatorio As label:
+            FontWeight: =FontWeight.Bold
+            Text: =Coalesce(ThisItem.ProdutoID.Value,ThisItem.Produto,ThisItem.Título,"Produto não identificado")
+            Width: =470
+            X: =18
+            Y: =8
+        lblDetalheMovRelatorio As label:
+            Text: =Coalesce(ThisItem.TipoMovimentacao.Value,"-") & " · " & Text(Coalesce(ThisItem.Quantidade,0),"[$-pt-BR]#,##0.##") & " · " & Coalesce(ThisItem.Responsavel.DisplayName,ThisItem.Responsavel.Email,"-")
+            Width: =600
+            X: =18
+            Y: =36
+        lblDataMovRelatorio As label:
+            Align: =Align.Right
+            Text: =Text(ThisItem.DataMovimentacao,"[$-pt-BR]dd/mm/yyyy HH:mm")
+            Width: =220
+            X: =Parent.TemplateWidth-250
+            Y: =22
+        badgeTipoMovRelatorio As modernBadge:
+            BasePaletteColor: =If(ThisItem.TipoMovimentacao.Value="Entrada",ColorValue("#107C10"),ColorValue("#C50F1F"))
+            Content: =Coalesce(ThisItem.TipoMovimentacao.Value,"-")
+            Width: =90
+            X: =Parent.TemplateWidth-370
+            Y: =20
+
+    "galPedidosRelatorio As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        Height: =Parent.Height-455
+        Items: =Filter(colRelPedidos,StatusPedido.Value<>"Entregue" && StatusPedido.Value<>"Cancelado" && (IsBlank(txtBuscaRelatorio.Value) || StartsWith(Título,Trim(txtBuscaRelatorio.Value)) || StartsWith(NumeroPedido,Trim(txtBuscaRelatorio.Value)) || StartsWith(NumeroNF,Trim(txtBuscaRelatorio.Value))))
+        Layout: =Layout.Vertical
+        TemplatePadding: =5
+        TemplateSize: =92
+        Visible: =varAbaRelatorio="Pedidos"
+        Width: =Parent.Width-260
+        X: =240
+        Y: =445
+        ZIndex: =15
+        retItemPedidoRelatorio As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight-4
+            Width: =Parent.TemplateWidth
+        lblTituloPedidoRelatorio As label:
+            FontWeight: =FontWeight.Bold
+            Text: =Coalesce(ThisItem.Título,"Pedido sem descrição")
+            Width: =470
+            X: =18
+            Y: =7
+        lblNumeroPedidoRelatorio As label:
+            Text: ="Pedido: " & Coalesce(ThisItem.NumeroPedido,"-") & " · NF: " & Coalesce(ThisItem.NumeroNF,"-")
+            Width: =500
+            X: =18
+            Y: =35
+        lblEntregaPedidoRelatorio As label:
+            Color: =ColorValue("#605E5C")
+            Text: ="Entrega: " & If(IsBlank(ThisItem.DataEntrega),"-",Text(ThisItem.DataEntrega,"[$-pt-BR]dd/mm/yyyy"))
+            Width: =300
+            X: =18
+            Y: =61
+        lblValorPedidoRelatorio As label:
+            Align: =Align.Right
+            FontWeight: =FontWeight.Bold
+            Text: =Text(Coalesce(ThisItem.ValorTotal,0),"[$-pt-BR]R$ #,##0.00")
+            Width: =210
+            X: =Parent.TemplateWidth-240
+            Y: =33
+        badgeStatusPedidoRelatorio As modernBadge:
+            Content: =Coalesce(ThisItem.StatusPedido.Value,"-")
+            Width: =155
+            X: =Parent.TemplateWidth-425
+            Y: =18
+
+    "galConferenciaRelatorio As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        Height: =Parent.Height-455
+        Items: |-
+            =Filter(
+                colRelRomaneio,
+                Divergencia<>0 && (IsBlank(txtBuscaRelatorio.Value) || StartsWith(Coalesce(ProdutoID.Value,Título),Trim(txtBuscaRelatorio.Value))),
+                ddPeriodoRelatorio.Selected.Value="Todos" ||
+                (ddPeriodoRelatorio.Selected.Value="Hoje" && DateValue(DataConferencia)=Today()) ||
+                (ddPeriodoRelatorio.Selected.Value="7 dias" && DataConferencia>=DateAdd(Today(),-7,TimeUnit.Days)) ||
+                (ddPeriodoRelatorio.Selected.Value="30 dias" && DataConferencia>=DateAdd(Today(),-30,TimeUnit.Days))
+            )
+        Layout: =Layout.Vertical
+        TemplatePadding: =5
+        TemplateSize: =88
+        Visible: =varAbaRelatorio="Conferência"
+        Width: =Parent.Width-260
+        X: =240
+        Y: =445
+        ZIndex: =16
+        retItemConferenciaRelatorio As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight-4
+            Width: =Parent.TemplateWidth
+        lblProdutoConferenciaRelatorio As label:
+            FontWeight: =FontWeight.Bold
+            Text: =Coalesce(ThisItem.ProdutoID.Value,ThisItem.Título,"Produto não identificado")
+            Width: =470
+            X: =18
+            Y: =8
+        lblDadosConferenciaRelatorio As label:
+            Text: ="Sistema: " & Text(Coalesce(ThisItem.QuantidadeSistema,0),"[$-pt-BR]#,##0.##") & " · Física: " & Text(Coalesce(ThisItem.QuantidadeFisica,0),"[$-pt-BR]#,##0.##") & " · Dif.: " & Text(Coalesce(ThisItem.Divergencia,0),"[$-pt-BR]+0.##;-0.##;0")
+            Width: =570
+            X: =18
+            Y: =37
+        lblDataConferenciaRelatorio As label:
+            Align: =Align.Right
+            Text: =Text(ThisItem.DataConferencia,"[$-pt-BR]dd/mm/yyyy HH:mm")
+            Width: =220
+            X: =Parent.TemplateWidth-250
+            Y: =24
+        badgeDivergenciaRelatorio As modernBadge:
+            BasePaletteColor: =ColorValue("#C50F1F")
+            Content: ="Divergente"
+            Width: =105
+            X: =Parent.TemplateWidth-385
+            Y: =20

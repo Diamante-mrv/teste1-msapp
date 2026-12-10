@@ -1,0 +1,55 @@
+{
+  "84e24427-1bf0-4fc8-af84-aaec7d0a88e8": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://mrvengenhariasa.sharepoint.com/sites/Equipamentos": {
+        "dataSources": {
+          "ALM_Fichas": {
+            "tableName": "bb116835-8643-4f4e-b42b-938c5bd39e66"
+          },
+          "ALM_Fornecedores": {
+            "tableName": "8b3b6de1-5e04-486b-afbe-b303e9ba5fe8"
+          },
+          "ALM_Movimentacoes": {
+            "tableName": "93ff1098-2a2e-4eeb-b554-c62187cdca52"
+          },
+          "ALM_Pedidos": {
+            "tableName": "4fa398a7-0c3a-491d-b8f4-51bfa7f7c091"
+          },
+          "ALM_Produtos": {
+            "tableName": "6ae44825-c030-4028-8990-bd1fa4f2fe87"
+          },
+          "ALM_Romaneio": {
+            "tableName": "b6fc31de-3d50-4c5f-9d7b-8fca3525467b"
+          },
+          "ALM_Usuarios": {
+            "tableName": "ab97a8db-8fcb-4979-ab30-1429f57f9df4"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "ALM_Fichas",
+      "ALM_Fornecedores",
+      "ALM_Movimentacoes",
+      "ALM_Pedidos",
+      "ALM_Produtos",
+      "ALM_Romaneio",
+      "ALM_Usuarios"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "84e24427-1bf0-4fc8-af84-aaec7d0a88e8"
+  }
+}

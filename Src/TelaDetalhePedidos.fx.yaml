@@ -1,0 +1,787 @@
+TelaDetalhePedidos As screen:
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =If(!varIsAdmin, Navigate(TelaAcessoNegado, ScreenTransition.Fade));
+        UpdateContext({varTentouSalvarPedido:false,varSalvandoPedido:false});
+        If(IsBlank(varPedidoSelecionado) || IsBlank(varPedidoSelecionado.ID),NewForm(frmDetalhePedidos),EditForm(frmDetalhePedidos))
+
+    retCabecalhoDetalhePedido As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =1
+
+    txtHubDetalhePedido As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =38
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =(Parent.Width-Self.Width)/2
+        Y: =4
+        ZIndex: =2
+
+    txtTituloDetalhePedido As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =19
+        Text: =If(frmDetalhePedidos.Mode=FormMode.New,"Novo pedido","Editar pedido")
+        Width: =300
+        X: =(Parent.Width-Self.Width)/2
+        Y: =43
+        ZIndex: =3
+
+    btVoltarPedido As modernButton:
+        Appearance: ='ButtonCanvas.Appearance'.Secondary
+        Height: =40
+        Icon: ="ArrowCircleLeft"
+        OnSelect: |-
+            =ResetForm(frmDetalhePedidos);
+            Set(varPedidoSelecionado,Blank());
+            Set(varModoEdicaoPedido,false);
+            Navigate(TelaPedidos,ScreenTransition.Fade)
+        Text: ="Cancelar"
+        Width: =130
+        X: =24
+        Y: =25
+        ZIndex: =4
+
+    txtUsuarioDetalhePedido As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =13
+        Text: =User().FullName
+        Width: =280
+        X: =Parent.Width-305
+        Y: =18
+        ZIndex: =5
+
+    frmDetalhePedidos As form:
+        BorderColor: =ColorValue("#E1DFDD")
+        DataSource: =ALM_Pedidos
+        DefaultMode: =If(IsBlank(varPedidoSelecionado) || IsBlank(varPedidoSelecionado.ID),FormMode.New,FormMode.Edit)
+        Fill: =Color.White
+        Height: =Parent.Height-190
+        Item: =If(IsBlank(varPedidoSelecionado) || IsBlank(varPedidoSelecionado.ID),Defaults(ALM_Pedidos),varPedidoSelecionado)
+        NumberOfColumns: =3
+        OnFailure: =UpdateContext({varSalvandoPedido:false}); Notify("Não foi possível salvar. " & Coalesce(Self.Error,"Revise os campos."),NotificationType.Error)
+        OnSuccess: |-
+            =Refresh(ALM_Pedidos);
+            ClearCollect(colPedidos,ALM_Pedidos);
+            UpdateContext({varTentouSalvarPedido:false,varSalvandoPedido:false});
+            Notify(If(varModoEdicaoPedido,"Pedido atualizado com sucesso.","Pedido cadastrado com sucesso."),NotificationType.Success);
+            ResetForm(Self);
+            Set(varPedidoSelecionado,Blank());
+            Set(varModoEdicaoPedido,false);
+            Navigate(TelaPedidos,ScreenTransition.Fade)
+        Width: =Parent.Width-120
+        X: =60
+        Y: =110
+        ZIndex: =6
+
+        cardTituloPedido As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Title"
+            Default: =ThisItem.Título
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Descrição do item"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =Trim(cardValor_1.Text)
+            Width: =Parent.Width/3
+            X: =0
+            Y: =0
+            lblcardTituloPedido As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            cardValor_1 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardTituloPedido As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(cardValor_1.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardDataPedido As typedDataCard.dateEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="DataPedido"
+            Default: =ThisItem.DataPedido
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Data do pedido"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =DataCardValue15.SelectedDate
+            Width: =Parent.Width/3
+            X: =1
+            Y: =0
+            lblcardDataPedido As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue15 As datepicker:
+                DefaultDate: =If(frmDetalhePedidos.Mode=FormMode.New && Parent.DataField="DataPedido",Today(),Parent.Default)
+                IsEditable: =true
+                Width: =Parent.Width-50
+                X: =25
+                Y: =38
+            errcardDataPedido As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue15.SelectedDate),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardStatusPedido As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="StatusPedido"
+            Default: =ThisItem.StatusPedido
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Status do pedido"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =DataCardValue16.Selected
+            Width: =Parent.Width/3
+            X: =2
+            Y: =0
+            lblcardStatusPedido As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue16 As combobox:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Selected),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["Value"]
+                Items: =Choices([@ALM_Pedidos].StatusPedido)
+                SearchFields: =["Value"]
+                SelectMultiple: =false
+                Width: =Parent.Width-50
+                X: =25
+                Y: =38
+            errcardStatusPedido As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue16.Selected),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardQuantidade As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Quantidade"
+            Default: =ThisItem.Quantidade
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Quantidade"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =If(IsBlank(DataCardValue18.Text),Blank(),Value(DataCardValue18.Text))
+            Width: =Parent.Width/3
+            X: =0
+            Y: =1
+            lblcardQuantidade As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue18 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =If(IsBlank(Parent.Default),"",Text(Parent.Default,"[$-pt-BR]0.00"))
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Number
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardQuantidade As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue18.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardUnidade As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="UnidadeMedida"
+            Default: =ThisItem.UnidadeMedida
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Unidade de medida"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =Trim(DataCardValue19.Text)
+            Width: =Parent.Width/3
+            X: =1
+            Y: =1
+            lblcardUnidade As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue19 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardUnidade As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue19.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardValorUnitario As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="ValorUnitario"
+            Default: =ThisItem.ValorUnitario
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Valor unitário"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =If(IsBlank(DataCardValue20.Text),Blank(),Value(DataCardValue20.Text))
+            Width: =Parent.Width/3
+            X: =2
+            Y: =1
+            lblcardValorUnitario As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue20 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =If(IsBlank(Parent.Default),"",Text(Parent.Default,"[$-pt-BR]0.00"))
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Number
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardValorUnitario As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue20.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardValorTotal As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="ValorTotal"
+            Default: =ThisItem.ValorTotal
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Valor total"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =Value(DataCardValue18.Text)*Value(DataCardValue20.Text)
+            Width: =Parent.Width/3
+            X: =0
+            Y: =2
+            lblcardValorTotal As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue21 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Text(Value(DataCardValue18.Text)*Value(DataCardValue20.Text),"[$-pt-BR]0.00")
+                DisplayMode: =DisplayMode.View
+                Format: =TextFormat.Number
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardValorTotal As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue21.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardDataRemessa As typedDataCard.dateEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="DataRemessa"
+            Default: =ThisItem.DataRemessa
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Data da remessa"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =DataCardValue22.SelectedDate
+            Width: =Parent.Width/3
+            X: =1
+            Y: =2
+            lblcardDataRemessa As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue22 As datepicker:
+                DefaultDate: =If(frmDetalhePedidos.Mode=FormMode.New && Parent.DataField="DataPedido",Today(),Parent.Default)
+                IsEditable: =true
+                Width: =Parent.Width-50
+                X: =25
+                Y: =38
+            errcardDataRemessa As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue22.SelectedDate),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardRequisitante As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Requisitante"
+            Default: =ThisItem.Requisitante
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Requisitante"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =DataCardValue23.Selected
+            Width: =Parent.Width/3
+            X: =2
+            Y: =2
+            lblcardRequisitante As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue23 As combobox:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Selected),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["DisplayName","Email"]
+                Items: =Choices([@ALM_Pedidos].Requisitante)
+                SearchFields: =["DisplayName","Email"]
+                SelectMultiple: =false
+                Width: =Parent.Width-50
+                X: =25
+                Y: =38
+            errcardRequisitante As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue23.Selected),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardContrato As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="ContratoSAP"
+            Default: =ThisItem.ContratoSAP
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Contrato SAP"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =Trim(DataCardValue24.Text)
+            Width: =Parent.Width/3
+            X: =0
+            Y: =3
+            lblcardContrato As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue24 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardContrato As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue24.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardCNPJ As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="CNPJ"
+            Default: =ThisItem.CNPJ
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="CNPJ"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =Trim(DataCardValue26.Text)
+            Width: =Parent.Width/3
+            X: =1
+            Y: =3
+            lblcardCNPJ As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue26 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardCNPJ As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue26.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardRequisicao As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Requisicao"
+            Default: =ThisItem.Requisicao
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Requisição"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =Trim(DataCardValue27.Text)
+            Width: =Parent.Width/3
+            X: =2
+            Y: =3
+            lblcardRequisicao As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue27 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardRequisicao As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue27.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardNumeroPedido As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="NumeroPedido"
+            Default: =ThisItem.NumeroPedido
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Número do pedido"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =Trim(DataCardValue28.Text)
+            Width: =Parent.Width/3
+            X: =0
+            Y: =4
+            lblcardNumeroPedido As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue28 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardNumeroPedido As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue28.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardDataEntrega As typedDataCard.dateEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="DataEntrega"
+            Default: =ThisItem.DataEntrega
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Data de entrega"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =DataCardValue29.SelectedDate
+            Width: =Parent.Width/3
+            X: =1
+            Y: =4
+            lblcardDataEntrega As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue29 As datepicker:
+                DefaultDate: =If(frmDetalhePedidos.Mode=FormMode.New && Parent.DataField="DataPedido",Today(),Parent.Default)
+                IsEditable: =true
+                Width: =Parent.Width-50
+                X: =25
+                Y: =38
+            errcardDataEntrega As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue29.SelectedDate),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardNumeroNF As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="NumeroNF"
+            Default: =ThisItem.NumeroNF
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Número da NF"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =false
+            Update: =Trim(DataCardValue30.Text)
+            Width: =Parent.Width/3
+            X: =2
+            Y: =4
+            lblcardNumeroNF As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue30 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardNumeroNF As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue30.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardValorNF As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="ValorNF"
+            Default: =ThisItem.ValorNF
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Valor da NF"
+            Fill: =Color.Transparent
+            Height: =108
+            Required: =true
+            Update: =If(IsBlank(DataCardValue31.Text),Blank(),Value(DataCardValue31.Text))
+            Width: =Parent.Width/3
+            X: =0
+            Y: =5
+            lblcardValorNF As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue31 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =If(IsBlank(Parent.Default),"",Text(Parent.Default,"[$-pt-BR]0.00"))
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Number
+                Mode: =TextMode.SingleLine
+                Width: =Parent.Width-50
+                Height: =40
+                X: =25
+                Y: =38
+            errcardValorNF As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue31.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =80
+
+        cardObservacao As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Observacao"
+            Default: =ThisItem.Observacao
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Observação"
+            Fill: =Color.Transparent
+            Height: =150
+            Required: =false
+            Update: =DataCardValue32.Text
+            Width: =Parent.Width/3
+            X: =1
+            Y: =5
+            lblcardObservacao As label:
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width-50
+                X: =25
+                Y: =6
+            DataCardValue32 As text:
+                BorderColor: =If(varTentouSalvarPedido && Parent.Required && IsBlank(Self.Text),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                Default: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                Format: =TextFormat.Text
+                Mode: =TextMode.MultiLine
+                Width: =Parent.Width-50
+                Height: =82
+                X: =25
+                Y: =38
+            errcardObservacao As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =20
+                Size: =10
+                Text: =If(varTentouSalvarPedido && Parent.Required && IsBlank(DataCardValue32.Text),"Campo obrigatório.",Parent.Error)
+                Visible: =!IsBlank(Self.Text)
+                Width: =Parent.Width-50
+                X: =25
+                Y: =122
+
+    txtAvisoPedido As modernText:
+        Color: =ColorValue("#605E5C")
+        Height: =30
+        Size: =11
+        Text: ="O valor total é calculado automaticamente: quantidade × valor unitário."
+        Width: =650
+        X: =60
+        Y: =Parent.Height-66
+        ZIndex: =7
+
+    btSalvarPedido As modernButton:
+        BasePaletteColor: =ColorValue("#107C10")
+        DisplayMode: =If(varSalvandoPedido,DisplayMode.Disabled,DisplayMode.Edit)
+        Height: =42
+        Icon: ="Save"
+        OnSelect: |-
+            =UpdateContext({varTentouSalvarPedido:true});
+            If(
+                IsBlank(Trim(cardValor_1.Text)) || IsBlank(DataCardValue15.SelectedDate) || IsBlank(DataCardValue16.Selected.Value) ||
+                IsBlank(DataCardValue18.Text) || !IsNumeric(DataCardValue18.Text) || Value(DataCardValue18.Text)<=0 ||
+                IsBlank(Trim(DataCardValue19.Text)) || IsBlank(DataCardValue20.Text) || !IsNumeric(DataCardValue20.Text) || Value(DataCardValue20.Text)<0 ||
+                IsBlank(DataCardValue23.Selected) || IsBlank(DataCardValue31.Text) || !IsNumeric(DataCardValue31.Text) || Value(DataCardValue31.Text)<0,
+                Notify("Revise os campos obrigatórios e os valores informados.",NotificationType.Error),
+                UpdateContext({varSalvandoPedido:true}); SubmitForm(frmDetalhePedidos)
+            )
+        Text: =If(varSalvandoPedido,"Salvando...","Salvar")
+        Width: =145
+        X: =Parent.Width-205
+        Y: =Parent.Height-70
+        ZIndex: =8

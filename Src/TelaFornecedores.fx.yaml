@@ -1,0 +1,542 @@
+TelaFornecedores As screen:
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =If(!varIsAdmin, Navigate(TelaAcessoNegado, ScreenTransition.Fade));
+        Set(varMenu,"Fornecedores");
+        UpdateContext({varMostrarFormFornecedor:false,varSalvandoFornecedor:false,varTentouSalvarFornecedor:false});
+        Set(varFornecedorSelecionado,Blank());
+        Concurrent(Refresh(ALM_Fornecedores),Refresh(ALM_Pedidos));
+        ClearCollect(colFornecedores,ALM_Fornecedores);
+        Reset(txtBuscaFornecedor);
+        Reset(ddStatusFornecedor)
+
+    retCabecalhoFornecedores As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =1
+
+    txtHubFornecedores As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =38
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =52
+        Y: =5
+        ZIndex: =2
+
+    txtTituloFornecedores As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =19
+        Text: ="Fornecedores"
+        Width: =220
+        Y: =43
+        ZIndex: =3
+
+    txtUsuarioFornecedores As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =13
+        Text: =User().FullName
+        Width: =300
+        X: =Parent.Width-325
+        Y: =18
+        ZIndex: =4
+
+    txtPerfilFornecedores As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#DFF6DD")
+        Height: =24
+        Size: =11
+        Text: =Coalesce(varPerfil,"Perfil não identificado")
+        Width: =300
+        X: =Parent.Width-325
+        Y: =47
+        ZIndex: =5
+
+    retLateralFornecedores As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =Color.White
+        Height: =Parent.Height-90
+        Width: =220
+        Y: =90
+        ZIndex: =6
+
+    sidebarFornecedores As groupContainer.verticalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height-180
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutMode: =LayoutMode.Auto
+        PaddingLeft: =8
+        PaddingRight: =8
+        PaddingTop: =12
+        Width: =220
+        Y: =90
+        ZIndex: =7
+        btInicioFornecedores As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Início"); Navigate(TelaInicialAlmoxarifado,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏠 Início"
+            Width: =200
+        btEstoqueFornecedores As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Estoque"); Navigate(TelaEstoque,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📦 Estoque"
+            Width: =200
+        btBaixaFornecedores As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Baixa"); Navigate(TelaBaixa,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📤 Baixa"
+            Width: =200
+        btPedidosFornecedores As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Pedidos"); Navigate(TelaPedidos,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📝 Pedidos"
+            Width: =200
+        btRomaneioFornecedores As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Romaneio"); Navigate(TelaRomaneio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📄 Romaneio"
+            Width: =200
+        btFornecedoresAtual As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#107C10")
+            Fill: =ColorValue("#E8F5E9")
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            PaddingLeft: =20
+            Text: ="🏢 Fornecedores"
+            Width: =200
+        btRelatorioFornecedores As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Relatórios"); Navigate(TelaRelatorio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📊 Relatórios"
+            Width: =200
+
+    cntAcoesFornecedores As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =110
+        Width: =Parent.Width-260
+        X: =240
+        Y: =105
+        ZIndex: =8
+        txtResumoFornecedor As modernText:
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            Size: =18
+            Text: ="Base de fornecedores"
+            Width: =350
+            X: =20
+            Y: =12
+        txtBuscaFornecedor As modernTextInput:
+            Appearance: =Appearance.FilledDarker
+            Height: =38
+            Placeholder: ="Buscar por fornecedor, CNPJ ou contrato..."
+            TriggerOutput: =TriggerOutput.Keypress
+            Width: =510
+            X: =20
+            Y: =57
+        ddStatusFornecedor As modernDropdown:
+            DefaultSelectedItems: =[{Value:"Todos"}]
+            Height: =38
+            ItemDisplayText: =ThisItem.Value
+            Items: =Table({Value:"Todos"},{Value:"Ativos"},{Value:"Inativos"})
+            Width: =160
+            X: =545
+            Y: =57
+        btLimparFornecedor As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="Eraser"
+            OnSelect: =Reset(txtBuscaFornecedor); Reset(ddStatusFornecedor)
+            Text: ="Limpar"
+            Width: =105
+            X: =720
+            Y: =57
+        btAtualizarFornecedor As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="ArrowSync"
+            OnSelect: =Refresh(ALM_Fornecedores); ClearCollect(colFornecedores,ALM_Fornecedores); Notify("Fornecedores atualizados.",NotificationType.Success)
+            Text: ="Atualizar"
+            Width: =115
+            X: =Parent.Width-285
+            Y: =12
+        btNovoFornecedor As modernButton:
+            BasePaletteColor: =ColorValue("#107C10")
+            Height: =38
+            Icon: ="Add"
+            OnSelect: |-
+                =Set(varFornecedorSelecionado,Blank());
+                NewForm(frmFornecedor);
+                UpdateContext({varMostrarFormFornecedor:true,varTentouSalvarFornecedor:false})
+            Text: ="Novo fornecedor"
+            Width: =150
+            X: =Parent.Width-160
+            Y: =12
+
+    cntCardsFornecedores As groupContainer.horizontalAutoLayoutContainer:
+        Height: =92
+        LayoutGap: =14
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width-260
+        X: =240
+        Y: =228
+        ZIndex: =9
+        cardFornecedoresAtivos As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =250
+            lblFornecedoresAtivos As label:
+                Text: ="Fornecedores ativos"
+                X: =16
+                Y: =8
+            valFornecedoresAtivos As label:
+                Color: =ColorValue("#107C10")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colFornecedores,Ativo=true)),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+        cardFornecedoresInativos As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =250
+            lblFornecedoresInativos As label:
+                Text: ="Fornecedores inativos"
+                X: =16
+                Y: =8
+            valFornecedoresInativos As label:
+                Color: =ColorValue("#C50F1F")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colFornecedores,Ativo=false)),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+        cardContratosFornecedores As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =250
+            lblContratosFornecedores As label:
+                Text: ="Contratos informados"
+                X: =16
+                Y: =8
+            valContratosFornecedores As label:
+                Color: =ColorValue("#0078D4")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colFornecedores,!IsBlank(Contrato))),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+        cardPedidosFornecedores As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =280
+            lblPedidosFornecedores As label:
+                Text: ="Pedidos cadastrados"
+                X: =16
+                Y: =8
+            valPedidosFornecedores As label:
+                Color: =ColorValue("#605E5C")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(ALM_Pedidos),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+
+    txtContagemFornecedores As modernText:
+        Align: =Align.Right
+        Height: =28
+        Text: =Text(CountRows(galFornecedores.AllItems),"[$-pt-BR]#,##0") & " fornecedores encontrados"
+        Width: =270
+        X: =Parent.Width-290
+        Y: =327
+        ZIndex: =10
+
+    "galFornecedores As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        DelayItemLoading: =true
+        Height: =Parent.Height-385
+        Items: |-
+            =SortByColumns(
+                Filter(
+                    colFornecedores,
+                    IsBlank(txtBuscaFornecedor.Value) || StartsWith(Título,Trim(txtBuscaFornecedor.Value)) || StartsWith(CNPJ,Trim(txtBuscaFornecedor.Value)) || StartsWith(Contrato,Trim(txtBuscaFornecedor.Value)),
+                    ddStatusFornecedor.Selected.Value="Todos" || (ddStatusFornecedor.Selected.Value="Ativos" && Ativo=true) || (ddStatusFornecedor.Selected.Value="Inativos" && Ativo=false)
+                ),
+                "Title",SortOrder.Ascending
+            )
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        OnSelect: |-
+            =Set(varFornecedorSelecionado,ThisItem);
+            EditForm(frmFornecedor);
+            UpdateContext({varMostrarFormFornecedor:true,varTentouSalvarFornecedor:false})
+        TemplatePadding: =6
+        TemplateSize: =112
+        Width: =Parent.Width-260
+        X: =240
+        Y: =355
+        ZIndex: =11
+        retCardFornecedor As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight-6
+            OnSelect: =Select(Parent)
+            Width: =Parent.TemplateWidth
+        retStatusFornecedor As rectangle:
+            Fill: =If(ThisItem.Ativo,ColorValue("#107C10"),ColorValue("#C50F1F"))
+            Height: =Parent.TemplateHeight-6
+            OnSelect: =Select(Parent)
+            Width: =5
+        lblNomeFornecedor As label:
+            FontWeight: =FontWeight.Bold
+            Size: =15
+            Text: =Coalesce(ThisItem.Título,"Fornecedor sem nome")
+            Width: =470
+            X: =22
+            Y: =12
+        lblCNPJFornecedor As label:
+            Text: ="CNPJ: " & Coalesce(ThisItem.CNPJ,"-")
+            Width: =350
+            X: =22
+            Y: =43
+        lblContratoFornecedor As label:
+            Text: ="Contrato: " & Coalesce(ThisItem.Contrato,"-")
+            Width: =350
+            X: =22
+            Y: =72
+        badgeStatusFornecedor As modernBadge:
+            BasePaletteColor: =If(ThisItem.Ativo,ColorValue("#107C10"),ColorValue("#C50F1F"))
+            Content: =If(ThisItem.Ativo,"Ativo","Inativo")
+            Width: =90
+            X: =Parent.TemplateWidth-330
+            Y: =18
+        lblPedidosRelacionados As label:
+            Align: =Align.Right
+            Color: =ColorValue("#605E5C")
+            Text: =Text(CountRows(Filter(ALM_Pedidos,CNPJ=ThisItem.CNPJ || ContratoSAP=ThisItem.Contrato)),"[$-pt-BR]#,##0") & " pedidos relacionados"
+            Width: =230
+            X: =Parent.TemplateWidth-360
+            Y: =60
+        icoAbrirFornecedor As icon.ChevronRight:
+            Icon: =Icon.ChevronRight
+            OnSelect: =Select(Parent)
+            Width: =44
+            X: =Parent.TemplateWidth-50
+            Y: =35
+
+    lblSemFornecedores As label:
+        Align: =Align.Center
+        Height: =100
+        Text: ="Nenhum fornecedor encontrado."
+        Visible: =IsEmpty(galFornecedores.AllItems)
+        Width: =Parent.Width-300
+        X: =260
+        Y: =440
+        ZIndex: =12
+
+    retOverlayFornecedor As rectangle:
+        Fill: =RGBA(0,0,0,0.35)
+        Height: =Parent.Height
+        Visible: =varMostrarFormFornecedor
+        Width: =Parent.Width
+        ZIndex: =20
+
+    cntFormFornecedor As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Bold
+        Fill: =Color.White
+        Height: =520
+        Visible: =varMostrarFormFornecedor
+        Width: =520
+        X: =(Parent.Width-Self.Width)/2
+        Y: =(Parent.Height-Self.Height)/2
+        ZIndex: =21
+        lblTituloFormFornecedor As label:
+            FontWeight: =FontWeight.Bold
+            Size: =18
+            Text: =If(IsBlank(varFornecedorSelecionado),"Novo fornecedor","Editar fornecedor")
+            Width: =350
+            X: =25
+            Y: =18
+        frmFornecedor As form:
+            DataSource: =ALM_Fornecedores
+            DefaultMode: =If(IsBlank(varFornecedorSelecionado),FormMode.New,FormMode.Edit)
+            Height: =365
+            Item: =If(IsBlank(varFornecedorSelecionado),Defaults(ALM_Fornecedores),varFornecedorSelecionado)
+            NumberOfColumns: =1
+            OnFailure: =UpdateContext({varSalvandoFornecedor:false}); Notify("Não foi possível salvar. " & Coalesce(Self.Error,"Revise os campos."),NotificationType.Error)
+            OnSuccess: |-
+                =Refresh(ALM_Fornecedores);
+                ClearCollect(colFornecedores,ALM_Fornecedores);
+                UpdateContext({varMostrarFormFornecedor:false,varSalvandoFornecedor:false,varTentouSalvarFornecedor:false});
+                Notify("Fornecedor salvo com sucesso.",NotificationType.Success);
+                ResetForm(Self);
+                Set(varFornecedorSelecionado,Blank())
+            Width: =470
+            X: =25
+            Y: =65
+            cardNomeFornecedor As typedDataCard.textualEditCard:
+                DataField: ="Title"
+                Default: =ThisItem.Título
+                DisplayName: ="Nome do fornecedor"
+                Required: =true
+                Update: =Trim(txtNomeFornecedor.Text)
+                Width: =Parent.Width
+                X: =0
+                Y: =0
+                lblNomeFornecedorForm As label:
+                    FontWeight: =FontWeight.Semibold
+                    Text: =Parent.DisplayName & " *"
+                    X: =20
+                    Y: =5
+                txtNomeFornecedor As text:
+                    BorderColor: =If(varTentouSalvarFornecedor && IsBlank(Trim(Self.Text)),ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                    Default: =Parent.Default
+                    Width: =Parent.Width-40
+                    X: =20
+                    Y: =38
+            cardCNPJFornecedor As typedDataCard.textualEditCard:
+                DataField: ="CNPJ"
+                Default: =ThisItem.CNPJ
+                DisplayName: ="CNPJ"
+                Required: =true
+                Update: =Trim(txtCNPJFornecedor.Text)
+                Width: =Parent.Width
+                X: =0
+                Y: =1
+                lblCNPJFornecedorForm As label:
+                    FontWeight: =FontWeight.Semibold
+                    Text: =Parent.DisplayName & " *"
+                    X: =20
+                    Y: =5
+                txtCNPJFornecedor As text:
+                    BorderColor: =If(varTentouSalvarFornecedor && Len(Substitute(Substitute(Substitute(Substitute(Trim(Self.Text),".",""),"/",""),"-","")," ",""))<>14,ColorValue("#C50F1F"),ColorValue("#A6A6A6"))
+                    Default: =Parent.Default
+                    HintText: ="00.000.000/0000-00"
+                    Width: =Parent.Width-40
+                    X: =20
+                    Y: =38
+            cardContratoFornecedor As typedDataCard.textualEditCard:
+                DataField: ="Contrato"
+                Default: =ThisItem.Contrato
+                DisplayName: ="Contrato"
+                Required: =false
+                Update: =Trim(txtContratoFornecedor.Text)
+                Width: =Parent.Width
+                X: =0
+                Y: =2
+                lblContratoFornecedorForm As label:
+                    FontWeight: =FontWeight.Semibold
+                    Text: =Parent.DisplayName
+                    X: =20
+                    Y: =5
+                txtContratoFornecedor As text:
+                    Default: =Parent.Default
+                    Width: =Parent.Width-40
+                    X: =20
+                    Y: =38
+            cardAtivoFornecedor As typedDataCard.toggleEditCard:
+                DataField: ="Ativo"
+                Default: =ThisItem.Ativo
+                DisplayName: ="Ativo"
+                Required: =false
+                Update: =tglAtivoFornecedor.Value
+                Width: =Parent.Width
+                X: =0
+                Y: =3
+                lblAtivoFornecedorForm As label:
+                    FontWeight: =FontWeight.Semibold
+                    Text: =Parent.DisplayName
+                    X: =20
+                    Y: =5
+                tglAtivoFornecedor As toggleSwitch:
+                    Default: =If(frmFornecedor.Mode=FormMode.New,true,Parent.Default)
+                    FalseText: ="Inativo"
+                    TrueText: ="Ativo"
+                    X: =20
+                    Y: =38
+        btCancelarFornecedor As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =40
+            OnSelect: =ResetForm(frmFornecedor); Set(varFornecedorSelecionado,Blank()); UpdateContext({varMostrarFormFornecedor:false,varTentouSalvarFornecedor:false})
+            Text: ="Cancelar"
+            Width: =120
+            X: =245
+            Y: =455
+        btSalvarFornecedor As modernButton:
+            BasePaletteColor: =ColorValue("#107C10")
+            DisplayMode: =If(varSalvandoFornecedor,DisplayMode.Disabled,DisplayMode.Edit)
+            Height: =40
+            Icon: ="Save"
+            OnSelect: |-
+                =UpdateContext({varTentouSalvarFornecedor:true});
+                If(
+                    IsBlank(Trim(txtNomeFornecedor.Text)),
+                    Notify("Informe o nome do fornecedor.",NotificationType.Error),
+                    Len(Substitute(Substitute(Substitute(Substitute(Trim(txtCNPJFornecedor.Text),".",""),"/",""),"-","")," ",""))<>14,
+                    Notify("Informe um CNPJ com 14 dígitos.",NotificationType.Error),
+                    CountRows(Filter(ALM_Fornecedores,CNPJ=Trim(txtCNPJFornecedor.Text) && (IsBlank(varFornecedorSelecionado) || ID<>varFornecedorSelecionado.ID)))>0,
+                    Notify("Já existe um fornecedor com este CNPJ.",NotificationType.Error),
+                    UpdateContext({varSalvandoFornecedor:true}); SubmitForm(frmFornecedor)
+                )
+            Text: =If(varSalvandoFornecedor,"Salvando...","Salvar")
+            Width: =120
+            X: =375
+            Y: =455

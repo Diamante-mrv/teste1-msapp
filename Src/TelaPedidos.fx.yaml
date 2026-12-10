@@ -1,0 +1,398 @@
+TelaPedidos As screen:
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =If(!varIsAdmin, Navigate(TelaAcessoNegado, ScreenTransition.Fade));
+        Set(varMenu, "Pedidos");
+        Refresh(ALM_Pedidos);
+        ClearCollect(colPedidos, ALM_Pedidos);
+        Reset(txtBuscaPedido);
+        Reset(ddFiltroStatusPedido)
+
+    retCabecalhoPedidos As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =1
+
+    txtHubPedidos As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =38
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =52
+        Y: =5
+        ZIndex: =2
+
+    txtTituloPedidos As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =19
+        Text: ="Pedidos"
+        Width: =220
+        Y: =43
+        ZIndex: =3
+
+    txtUsuarioPedidos As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =13
+        Text: =User().FullName
+        Width: =300
+        X: =Parent.Width - 325
+        Y: =18
+        ZIndex: =4
+
+    txtPerfilPedidos As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#DFF6DD")
+        Height: =24
+        Size: =11
+        Text: =Coalesce(varPerfil, "Perfil não identificado")
+        Width: =300
+        X: =Parent.Width - 325
+        Y: =47
+        ZIndex: =5
+
+    retLateralPedidos As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =Color.White
+        Height: =Parent.Height - 90
+        Width: =220
+        Y: =90
+        ZIndex: =6
+
+    sidebarPedidos As groupContainer.verticalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height - 180
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutMode: =LayoutMode.Auto
+        PaddingLeft: =8
+        PaddingRight: =8
+        PaddingTop: =12
+        Width: =220
+        Y: =90
+        ZIndex: =7
+        btInicioPedidos As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Início"); Navigate(TelaInicialAlmoxarifado,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏠 Início"
+            Width: =200
+        btEstoquePedidos As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Estoque"); Navigate(TelaEstoque,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📦 Estoque"
+            Width: =200
+        btBaixaPedidos As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Baixa"); Navigate(TelaBaixa,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📤 Baixa"
+            Width: =200
+        btPedidosAtual As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#107C10")
+            Fill: =ColorValue("#E8F5E9")
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            PaddingLeft: =20
+            Text: ="📝 Pedidos"
+            Width: =200
+        btRomaneioPedidos As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Romaneio"); Navigate(TelaRomaneio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📄 Romaneio"
+            Width: =200
+        btFornecedoresPedidos As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Fornecedores"); Navigate(TelaFornecedores,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏢 Fornecedores"
+            Width: =200
+        btRelatoriosPedidos As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Relatórios"); Navigate(TelaRelatorio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📊 Relatórios"
+            Width: =200
+
+    cntFiltrosPedidos As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =112
+        Width: =Parent.Width - 260
+        X: =240
+        Y: =105
+        ZIndex: =8
+        txtBuscaPedido As modernTextInput:
+            Appearance: =Appearance.FilledDarker
+            Height: =38
+            Placeholder: ="Buscar item, pedido, NF, requisição, contrato ou CNPJ..."
+            TriggerOutput: =TriggerOutput.Keypress
+            Width: =570
+            X: =20
+            Y: =56
+        ddFiltroStatusPedido As modernDropdown:
+            DefaultSelectedItems: =[{Value:"Todos"}]
+            Height: =38
+            ItemDisplayText: =ThisItem.Value
+            Items: =Table({Value:"Todos"},{Value:"Entregue"},{Value:"Aguardando Entrega"},{Value:"Comprar"},{Value:"Não Chegou"},{Value:"Cancelado"})
+            Width: =210
+            X: =605
+            Y: =56
+        btLimparPedido As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="Eraser"
+            OnSelect: =Reset(txtBuscaPedido); Reset(ddFiltroStatusPedido)
+            Text: ="Limpar"
+            Width: =105
+            X: =830
+            Y: =56
+        btAtualizarPedido As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="ArrowSync"
+            OnSelect: =Refresh(ALM_Pedidos); ClearCollect(colPedidos,ALM_Pedidos); Notify("Pedidos atualizados.",NotificationType.Success)
+            Text: ="Atualizar"
+            Width: =115
+            X: =Parent.Width - 285
+            Y: =10
+        btNovoPedido As modernButton:
+            BasePaletteColor: =ColorValue("#107C10")
+            Height: =38
+            Icon: ="Add"
+            OnSelect: =Set(varModoEdicaoPedido,false); Set(varPedidoSelecionado,Blank()); Navigate(TelaDetalhePedidos,ScreenTransition.Cover)
+            Text: ="Novo pedido"
+            Width: =145
+            X: =Parent.Width - 155
+            Y: =10
+        txtResumoPedidos As modernText:
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =14
+            Text: ="Gestão de compras e entregas"
+            Width: =360
+            X: =20
+            Y: =12
+
+    cntCardsPedidos As groupContainer.horizontalAutoLayoutContainer:
+        Height: =95
+        LayoutGap: =14
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width - 260
+        X: =240
+        Y: =230
+        ZIndex: =9
+        cardTotalPedidos As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =230
+            lblTotalPedidos As label:
+                Text: ="Pedidos/itens"
+                X: =16
+                Y: =10
+            valTotalPedidos As label:
+                Color: =ColorValue("#107C10")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(colPedidos),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =42
+        cardAguardandoPedidos As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =230
+            lblAguardandoPedidos As label:
+                Text: ="Aguardando entrega"
+                X: =16
+                Y: =10
+            valAguardandoPedidos As label:
+                Color: =ColorValue("#0078D4")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colPedidos,StatusPedido.Value="Aguardando Entrega")),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =42
+        cardAtrasadosPedidos As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =230
+            lblAtrasadosPedidos As label:
+                Text: ="Atrasados"
+                X: =16
+                Y: =10
+            valAtrasadosPedidos As label:
+                Color: =ColorValue("#C50F1F")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colPedidos,!IsBlank(DataEntrega) && DataEntrega<Today() && StatusPedido.Value<>"Entregue" && StatusPedido.Value<>"Cancelado")),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =42
+        cardValorPedidos As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =280
+            lblValorPedidos As label:
+                Text: ="Valor total"
+                X: =16
+                Y: =10
+            valValorPedidos As label:
+                Color: =ColorValue("#605E5C")
+                FontWeight: =FontWeight.Bold
+                Size: =18
+                Text: =Text(Sum(colPedidos,ValorTotal),"[$-pt-BR]R$ #,##0.00")
+                Width: =240
+                X: =16
+                Y: =45
+
+    txtQuantidadePedidos As modernText:
+        Align: =Align.Right
+        Height: =28
+        Text: =Text(CountRows(galPedido.AllItems),"[$-pt-BR]#,##0") & " registros encontrados"
+        Width: =250
+        X: =Parent.Width - 270
+        Y: =330
+        ZIndex: =10
+
+    "galPedido As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        DelayItemLoading: =true
+        Height: =Parent.Height - 390
+        Items: |-
+            =SortByColumns(
+                Filter(
+                    colPedidos,
+                    IsBlank(txtBuscaPedido.Value) || StartsWith(Título,Trim(txtBuscaPedido.Value)) || StartsWith(NumeroPedido,Trim(txtBuscaPedido.Value)) || StartsWith(NumeroNF,Trim(txtBuscaPedido.Value)) || StartsWith(Requisicao,Trim(txtBuscaPedido.Value)) || StartsWith(ContratoSAP,Trim(txtBuscaPedido.Value)) || StartsWith(CNPJ,Trim(txtBuscaPedido.Value)),
+                    ddFiltroStatusPedido.Selected.Value="Todos" || StatusPedido.Value=ddFiltroStatusPedido.Selected.Value
+                ),
+                "DataPedido",SortOrder.Descending
+            )
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        OnSelect: =Set(varModoEdicaoPedido,true); Set(varPedidoSelecionado,ThisItem); Navigate(TelaDetalhePedidos,ScreenTransition.Cover)
+        TemplatePadding: =6
+        TemplateSize: =126
+        Width: =Parent.Width - 260
+        X: =240
+        Y: =360
+        ZIndex: =11
+        retCardPedido As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight - 6
+            OnSelect: =Select(Parent)
+            Width: =Parent.TemplateWidth
+        retStatusPedido As rectangle:
+            Fill: =Switch(ThisItem.StatusPedido.Value,"Entregue",ColorValue("#107C10"),"Aguardando Entrega",ColorValue("#0078D4"),"Comprar",ColorValue("#FF8C00"),"Não Chegou",ColorValue("#D83B01"),"Cancelado",ColorValue("#C50F1F"),Color.Gray)
+            Height: =Parent.TemplateHeight - 6
+            OnSelect: =Select(Parent)
+            Width: =5
+        lblTituloPedido As label:
+            FontWeight: =FontWeight.Bold
+            Size: =15
+            Text: =Coalesce(ThisItem.Título,"Item sem descrição")
+            Width: =430
+            X: =22
+            Y: =10
+        lblPedidoNumero As label:
+            Text: ="Pedido: " & Coalesce(ThisItem.NumeroPedido,"-") & "  |  Requisição: " & Coalesce(ThisItem.Requisicao,"-")
+            Width: =500
+            X: =22
+            Y: =38
+        lblPedidoDatas As label:
+            Text: ="Pedido: " & If(IsBlank(ThisItem.DataPedido),"-",Text(ThisItem.DataPedido,"[$-pt-BR]dd/mm/yyyy")) & "  |  Entrega: " & If(IsBlank(ThisItem.DataEntrega),"-",Text(ThisItem.DataEntrega,"[$-pt-BR]dd/mm/yyyy"))
+            Width: =500
+            X: =22
+            Y: =65
+        lblPedidoNF As label:
+            Text: ="NF: " & Coalesce(ThisItem.NumeroNF,"-") & "  |  Quantidade: " & Text(Coalesce(ThisItem.Quantidade,0),"[$-pt-BR]#,##0.##") & " " & Coalesce(ThisItem.UnidadeMedida,"")
+            Width: =520
+            X: =22
+            Y: =92
+        badgeStatusPedido As modernBadge:
+            Content: =Coalesce(ThisItem.StatusPedido.Value,"Sem status")
+            Intent: =BadgeIntent.Highlight
+            Width: =155
+            X: =Parent.TemplateWidth - 360
+            Y: =16
+        badgeAtrasoPedido As modernBadge:
+            BasePaletteColor: =ColorValue("#C50F1F")
+            Content: ="Atrasado"
+            Visible: =!IsBlank(ThisItem.DataEntrega) && ThisItem.DataEntrega<Today() && ThisItem.StatusPedido.Value<>"Entregue" && ThisItem.StatusPedido.Value<>"Cancelado"
+            Width: =95
+            X: =Parent.TemplateWidth - 190
+            Y: =16
+        lblValorPedido As label:
+            Align: =Align.Right
+            FontWeight: =FontWeight.Bold
+            Text: =Text(Coalesce(ThisItem.ValorTotal,0),"[$-pt-BR]R$ #,##0.00")
+            Width: =190
+            X: =Parent.TemplateWidth - 250
+            Y: =72
+        icoAbrirPedido As icon.ChevronRight:
+            Icon: =Icon.ChevronRight
+            OnSelect: =Select(Parent)
+            Width: =45
+            X: =Parent.TemplateWidth - 50
+            Y: =44
+
+    lblSemPedidos As label:
+        Align: =Align.Center
+        Height: =100
+        Text: ="Nenhum pedido encontrado."
+        Visible: =IsEmpty(galPedido.AllItems)
+        Width: =Parent.Width - 300
+        X: =260
+        Y: =440
+        ZIndex: =12

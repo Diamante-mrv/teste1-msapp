@@ -1,0 +1,100 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaAcessoNegado:
+    Properties:
+      Fill: =RGBA(245, 247, 250, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - IconCadeado:
+          Control: ModernIcon@1.1.1
+          Properties:
+            Height: =80
+            Icon: ="LockClosed"
+            IconColor: =RGBA(220, 38, 38, 1)
+            Width: =80
+            X: =643
+            Y: =256
+      - TxtAcessoNegado:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(220, 38, 38, 1)
+            FontWeight: =FontWeight.Bold
+            Text: ="Acesso Negado"
+            Width: =286
+            X: =540
+            Y: =348
+      - Text1_1:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =52
+            Text: |-
+              ="""Você não tem permissão para acessar este sistema." & Char(10) & "Entre em contato com o administrador.""
+              "
+            Width: =500
+            X: =433
+            Y: =703
+      - LblEmail:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(148, 163, 184, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Height: =41
+            Size: =12
+            Text: |-
+              ="Usuário: " & User().Email
+            Width: =499
+            X: =434
+            Y: =408
+      - BtTentarNovamente:
+          Control: ModernButton@1.0.0
+          Properties:
+            BasePaletteColor: =RGBA(30, 58, 138, 1)
+            BorderThickness: =10
+            Color: =RGBA(255, 255, 255, 1)
+            Height: =35
+            Icon: ="ArrowSync"
+            OnSelect: |+
+              =Set(
+                  varUsuarioLogado,
+                  LookUp(
+                      ALM_Usuarios,
+                      Email = User().Email && Ativo
+                  )
+              );
+              Set(varPerfil, varUsuarioLogado.Perfil.Value);
+              Set(
+                  varIsAdmin,
+                  varPerfil = "AcessoTotal" || varPerfil = "Admin"
+              );
+              Set(
+                  varIsAcessoTotal,
+                  varPerfil = "AcessoTotal"
+              );
+              If(
+                  IsBlank(varUsuarioLogado),
+                  Notify("Usuário não encontrado ou inativo.", NotificationType.Error),
+                  Navigate(TelaInicialAlmoxarifado, ScreenTransition.Fade)
+              )
+            Size: =14
+            Text: ="Tentar Novamente"
+            Width: =216
+            X: =575
+            Y: =613

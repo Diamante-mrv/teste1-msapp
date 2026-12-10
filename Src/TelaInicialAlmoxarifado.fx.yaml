@@ -1,0 +1,621 @@
+"TelaInicialAlmoxarifado As screen.'autoLayout_Sidebar_Grid_ver1.0'":
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =Set(varMenu, "Início");
+        Set(varMostrarConfiguracoes, false);
+        Refresh(ALM_Produtos);
+        Refresh(ALM_Fornecedores);
+        Concurrent(
+            ClearCollect(colProdutos, Filter(ALM_Produtos, Ativo = true)),
+            ClearCollect(colFornecedores, Filter(ALM_Fornecedores, Ativo = true)),
+            ClearCollect(colAlertasEstoque, Filter(ALM_Produtos, Ativo = true && EstoqueAtual <= EstoqueMinimo))
+        )
+
+    retLateralFixa As rectangle:
+        BorderStyle: =BorderStyle.None
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =Color.White
+        Height: =Parent.Height
+        Width: =220
+        ZIndex: =1
+
+    sidebarBarraLateral As groupContainer.verticalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height - 180
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =8
+        PaddingLeft: =8
+        PaddingRight: =8
+        PaddingTop: =12
+        Width: =220
+        Y: =90
+        ZIndex: =2
+
+        btInicio As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Início", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Início", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu, "Início")
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="🏠 Início"
+            Width: =200
+            ZIndex: =1
+
+        btEstoque As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Estoque", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Estoque", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: |-
+                =Set(varMenu, "Estoque");
+                Navigate(TelaEstoque, ScreenTransition.Fade)
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="📦 Estoque"
+            Width: =200
+            ZIndex: =2
+
+        btBaixa As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Baixa", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Baixa", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: |-
+                =Set(varMenu, "Baixa");
+                Navigate(TelaBaixa, ScreenTransition.Fade)
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="📤 Baixa"
+            Width: =200
+            ZIndex: =3
+
+        btPedidos As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Pedidos", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Pedidos", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: |-
+                =Set(varMenu, "Pedidos");
+                Navigate(TelaPedidos, ScreenTransition.Fade)
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="📝 Pedidos"
+            Visible: =varIsAdmin
+            Width: =200
+            ZIndex: =4
+
+        btRomaneio As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Romaneio", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Romaneio", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: |-
+                =Set(varMenu, "Romaneio");
+                Navigate(TelaRomaneio, ScreenTransition.Fade)
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="📄 Romaneio"
+            Visible: =varIsAdmin
+            Width: =200
+            ZIndex: =5
+
+        btFornecedores As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Fornecedores", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Fornecedores", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: |-
+                =Set(varMenu, "Fornecedores");
+                Navigate(TelaFornecedores, ScreenTransition.Fade)
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="🏢 Fornecedores"
+            Visible: =varIsAdmin
+            Width: =200
+            ZIndex: =6
+
+        btRelatorio As button:
+            Align: =Align.Left
+            AlignInContainer: =AlignInContainer.Center
+            BorderStyle: =BorderStyle.None
+            Color: =If(varMenu = "Relatórios", ColorValue("#107C10"), ColorValue("#605E5C"))
+            Fill: =If(varMenu = "Relatórios", ColorValue("#E8F5E9"), Color.Transparent)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =50
+            HoverColor: =ColorValue("#201F1E")
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: |-
+                =Set(varMenu, "Relatórios");
+                Navigate(TelaRelatorio, ScreenTransition.Fade)
+            PaddingLeft: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =15
+            Text: ="📊 Relatórios"
+            Visible: =varIsAdmin
+            Width: =200
+            ZIndex: =7
+
+    retCabecalho As rectangle:
+        BorderStyle: =BorderStyle.None
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =3
+
+    txtHub As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =36
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =52
+        Y: =6
+        ZIndex: =4
+
+    txtControleEstoque As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =19
+        Text: ="Controle de Estoque"
+        Width: =220
+        Y: =42
+        ZIndex: =5
+
+    txtContaCabecalho As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =14
+        Text: =User().FullName
+        Width: =300
+        X: =Parent.Width - 325
+        Y: =18
+        ZIndex: =6
+
+    txtPerfilCabecalho As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#DFF6DD")
+        Height: =24
+        Size: =11
+        Text: =Coalesce(varPerfil, "Perfil não identificado")
+        Width: =300
+        X: =Parent.Width - 325
+        Y: =47
+        ZIndex: =7
+
+    txtOla As modernText:
+        Height: =64
+        Size: =18
+        Text: |-
+            =If(
+                Hour(Now()) < 12,
+                "Bom dia, ",
+                If(Hour(Now()) < 18, "Boa tarde, ", "Boa noite, ")
+            ) & User().FullName & "! 👋" & Char(10) &
+            "Veja abaixo o resumo atual do almoxarifado."
+        Width: =650
+        X: =260
+        Y: =112
+        ZIndex: =8
+
+    btAtualizarDashboard As modernButton:
+        BasePaletteColor: =ColorValue("#107C10")
+        Height: =36
+        Icon: ="ArrowSync"
+        OnSelect: |-
+            =Refresh(ALM_Produtos);
+            Refresh(ALM_Fornecedores);
+            Concurrent(
+                ClearCollect(colProdutos, Filter(ALM_Produtos, Ativo = true)),
+                ClearCollect(colFornecedores, Filter(ALM_Fornecedores, Ativo = true)),
+                ClearCollect(colAlertasEstoque, Filter(ALM_Produtos, Ativo = true && EstoqueAtual <= EstoqueMinimo))
+            );
+            Notify("Painel atualizado com sucesso.", NotificationType.Success)
+        Text: ="Atualizar"
+        Width: =130
+        X: =Parent.Width - 170
+        Y: =125
+        ZIndex: =9
+
+    cardProdutos As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =130
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+        Width: =245
+        X: =260
+        Y: =200
+        ZIndex: =10
+        lblTituloProdutos As label:
+            Color: =ColorValue("#605E5C")
+            Font: =Font.'Segoe UI'
+            Size: =13
+            Text: ="📦 Produtos ativos"
+            Width: =210
+            X: =18
+            Y: =18
+        lblValorProdutos As label:
+            Color: =ColorValue("#107C10")
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Size: =28
+            Text: =Text(CountRows(colProdutos), "[$-pt-BR]#,##0")
+            Width: =190
+            X: =18
+            Y: =58
+
+    cardCriticos As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =130
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+        Width: =245
+        X: =525
+        Y: =200
+        ZIndex: =11
+        lblTituloCriticos As label:
+            Color: =ColorValue("#605E5C")
+            Font: =Font.'Segoe UI'
+            Size: =13
+            Text: ="⚠️ Estoque crítico"
+            Width: =210
+            X: =18
+            Y: =18
+        lblValorCriticos As label:
+            Color: =If(CountRows(colAlertasEstoque) > 0, ColorValue("#D83B01"), ColorValue("#107C10"))
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Size: =28
+            Text: =Text(CountRows(colAlertasEstoque), "[$-pt-BR]#,##0")
+            Width: =190
+            X: =18
+            Y: =58
+
+    cardFornecedores As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =130
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+        Width: =245
+        X: =790
+        Y: =200
+        ZIndex: =12
+        lblTituloFornecedores As label:
+            Color: =ColorValue("#605E5C")
+            Font: =Font.'Segoe UI'
+            Size: =13
+            Text: ="🏢 Fornecedores ativos"
+            Width: =220
+            X: =18
+            Y: =18
+        lblValorFornecedores As label:
+            Color: =ColorValue("#0078D4")
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Size: =28
+            Text: =Text(CountRows(colFornecedores), "[$-pt-BR]#,##0")
+            Width: =190
+            X: =18
+            Y: =58
+
+    cardSituacao As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =130
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+        Width: =245
+        X: =1055
+        Y: =200
+        ZIndex: =13
+        lblTituloSituacao As label:
+            Color: =ColorValue("#605E5C")
+            Font: =Font.'Segoe UI'
+            Size: =13
+            Text: ="✅ Situação do estoque"
+            Width: =220
+            X: =18
+            Y: =18
+        lblValorSituacao As label:
+            Color: =If(CountRows(colAlertasEstoque) = 0, ColorValue("#107C10"), ColorValue("#D83B01"))
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Size: =18
+            Text: =If(CountRows(colAlertasEstoque) = 0, "Regular", "Requer atenção")
+            Width: =210
+            X: =18
+            Y: =66
+
+    cntAlertas As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =320
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+        Width: =1040
+        X: =260
+        Y: =355
+        ZIndex: =14
+
+        lblTituloAlertas As label:
+            Color: =ColorValue("#201F1E")
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Size: =16
+            Text: ="Itens que exigem atenção"
+            Width: =400
+            X: =20
+            Y: =14
+
+        lblSubtituloAlertas As label:
+            Color: =ColorValue("#605E5C")
+            Font: =Font.'Segoe UI'
+            Size: =11
+            Text: ="Produtos cujo estoque atual está igual ou abaixo do mínimo."
+            Width: =520
+            X: =20
+            Y: =48
+
+        lblSemAlertas As label:
+            Align: =Align.Center
+            Color: =ColorValue("#107C10")
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =150
+            Size: =15
+            Text: ="✅ Nenhum item em nível crítico."
+            Visible: =IsEmpty(colAlertasEstoque)
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =100
+
+        galAlertasEstoque As gallery.galleryVertical:
+            BorderStyle: =BorderStyle.None
+            Height: =225
+            Items: =FirstN(SortByColumns(colAlertasEstoque, "EstoqueAtual", SortOrder.Ascending), 8)
+            Layout: =Layout.Vertical
+            TemplatePadding: =6
+            TemplateSize: =64
+            Visible: =!IsEmpty(colAlertasEstoque)
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =82
+            lblProdutoAlerta As label:
+                Color: =ColorValue("#201F1E")
+                Font: =Font.'Segoe UI'
+                FontWeight: =FontWeight.Semibold
+                Height: =26
+                Size: =12
+                Text: =Coalesce(ThisItem.Title, "Produto sem descrição")
+                Width: =430
+                X: =10
+                Y: =5
+            lblCodigoAlerta As label:
+                Color: =ColorValue("#605E5C")
+                Font: =Font.'Segoe UI'
+                Height: =22
+                Size: =10
+                Text: ="Código: " & Coalesce(ThisItem.CodigoSAP, "-")
+                Width: =300
+                X: =10
+                Y: =32
+            lblEstoqueAtual As label:
+                Align: =Align.Right
+                Color: =ColorValue("#D83B01")
+                Font: =Font.'Segoe UI'
+                FontWeight: =FontWeight.Bold
+                Height: =26
+                Size: =12
+                Text: ="Atual: " & Text(ThisItem.EstoqueAtual, "[$-pt-BR]#,##0.##")
+                Width: =170
+                X: =600
+                Y: =18
+            lblEstoqueMinimo As label:
+                Align: =Align.Right
+                Color: =ColorValue("#605E5C")
+                Font: =Font.'Segoe UI'
+                Height: =26
+                Size: =12
+                Text: ="Mínimo: " & Text(ThisItem.EstoqueMinimo, "[$-pt-BR]#,##0.##")
+                Width: =170
+                X: =785
+                Y: =18
+            shpSeparadorAlerta As rectangle:
+                Fill: =ColorValue("#EDEBE9")
+                Height: =1
+                Width: =Parent.TemplateWidth - 20
+                X: =10
+                Y: =Parent.TemplateHeight - 1
+
+    retConfiguracoes As rectangle:
+        BorderStyle: =BorderStyle.None
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =ColorValue("#6A7A7F")
+        Height: =90
+        Width: =220
+        Y: =Parent.Height - 90
+        ZIndex: =15
+
+    btConfiguracoes As modernButton:
+        Align: =Align.Center
+        BasePaletteColor: =ColorValue("#1A1818")
+        Height: =38
+        Icon: ="Settings"
+        OnSelect: =Set(varMostrarConfiguracoes, !varMostrarConfiguracoes)
+        RadiusBottomLeft: =20
+        RadiusBottomRight: =20
+        RadiusTopLeft: =20
+        RadiusTopRight: =20
+        Text: ="Configurações"
+        Visible: =varIsAcessoTotal
+        Width: =172
+        X: =23
+        Y: =Parent.Height - 64
+        ZIndex: =16
+
+    cntConfiguracoes As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Bold
+        Fill: =Color.White
+        Height: =245
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+        Visible: =varMostrarConfiguracoes && varIsAcessoTotal
+        Width: =360
+        X: =235
+        Y: =Parent.Height - 260
+        ZIndex: =17
+        lblTituloConfiguracoes As label:
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Size: =16
+            Text: ="Configurações rápidas"
+            Width: =280
+            X: =20
+            Y: =15
+        lblUsuarioConfiguracoes As label:
+            Color: =ColorValue("#605E5C")
+            Font: =Font.'Segoe UI'
+            Height: =60
+            Size: =11
+            Text: ="Usuário: " & User().FullName & Char(10) & "Perfil: " & Coalesce(varPerfil, "Não identificado")
+            Width: =320
+            X: =20
+            Y: =55
+        btRecarregarDados As modernButton:
+            BasePaletteColor: =ColorValue("#107C10")
+            Height: =38
+            Icon: ="ArrowSync"
+            OnSelect: |-
+                =Refresh(ALM_Produtos);
+                Refresh(ALM_Fornecedores);
+                Concurrent(
+                    ClearCollect(colProdutos, Filter(ALM_Produtos, Ativo = true)),
+                    ClearCollect(colFornecedores, Filter(ALM_Fornecedores, Ativo = true)),
+                    ClearCollect(colAlertasEstoque, Filter(ALM_Produtos, Ativo = true && EstoqueAtual <= EstoqueMinimo))
+                );
+                Notify("Dados recarregados.", NotificationType.Success)
+            Text: ="Recarregar dados"
+            Width: =190
+            X: =20
+            Y: =130
+        btFecharConfiguracoes As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            OnSelect: =Set(varMostrarConfiguracoes, false)
+            Text: ="Fechar"
+            Width: =100
+            X: =230
+            Y: =130
+
+    txtData As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#605E5C")
+        Height: =30
+        Size: =11
+        Text: =Text(Now(), "[$-pt-BR]dd/mm/yyyy HH:mm")
+        Width: =180
+        X: =Parent.Width - 200
+        Y: =Parent.Height - 35
+        ZIndex: =18
+
+    txtRodape As modernText:
+        Align: =Align.Center
+        Color: =ColorValue("#605E5C")
+        Height: =30
+        Size: =11
+        Text: ="Almoxarife | v1.1"
+        Width: =200
+        X: =(Parent.Width - Self.Width) / 2
+        Y: =Parent.Height - 35
+        ZIndex: =19

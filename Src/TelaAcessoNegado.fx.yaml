@@ -1,0 +1,216 @@
+TelaAcessoNegado As screen:
+    Fill: =RGBA(245,247,250,1)
+    LoadingSpinnerColor: =RGBA(0,120,212,1)
+
+    OnVisible: |-
+        =Set(
+            varUsuarioLogado,
+            LookUp(
+                ALM_Usuarios,
+                Email = User().Email &&
+                Ativo = true
+            )
+        );
+
+        If(
+            !IsBlank(varUsuarioLogado),
+            Set(varPerfil, varUsuarioLogado.Perfil.Value);
+
+            Set(
+                varIsAdmin,
+                varPerfil = "Admin" ||
+                varPerfil = "AcessoTotal"
+            );
+
+            Set(
+                varIsAcessoTotal,
+                varPerfil = "AcessoTotal"
+            );
+
+            Navigate(
+                TelaInicialAlmoxarifado,
+                ScreenTransition.Fade
+            )
+        )
+
+    retFundo As rectangle:
+        BorderStyle: =BorderStyle.None
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =RGBA(245,247,250,1)
+        Height: =Parent.Height
+        Width: =Parent.Width
+        ZIndex: =1
+
+    IconCadeado As modernIcon:
+        Height: =90
+        Icon: ="LockClosed"
+        IconColor: =RGBA(220,38,38,1)
+        Width: =90
+        X: =(Parent.Width-Self.Width)/2
+        Y: =170
+        ZIndex: =2
+
+    TxtAcessoNegado As modernText:
+        Align: =Align.Center
+        Color: =RGBA(220,38,38,1)
+        FontWeight: =FontWeight.Bold
+        Height: =50
+        Size: =28
+        Text: ="🔒 Acesso Negado"
+        Width: =400
+        X: =(Parent.Width-Self.Width)/2
+        Y: =280
+        ZIndex: =3
+
+    TxtDescricao As modernText:
+        Align: =Align.Center
+        Color: =RGBA(71,85,105,1)
+        Height: =70
+        Size: =15
+        Text: ="Você não possui autorização para acessar esta funcionalidade."
+        Width: =600
+        X: =(Parent.Width-Self.Width)/2
+        Y: =335
+        ZIndex: =4
+
+    TxtMotivo As modernText:
+        Align: =Align.Center
+        Color: =RGBA(100,116,139,1)
+        FontWeight: =FontWeight.Semibold
+        Height: =60
+        Size: =13
+        Text: |-
+            =If(
+                IsBlank(varUsuarioLogado),
+                "Seu usuário não foi encontrado na base de acessos.",
+                "Seu perfil não possui permissão para acessar este módulo."
+            )
+        Width: =650
+        X: =(Parent.Width-Self.Width)/2
+        Y: =395
+        ZIndex: =5
+
+    LblNomeUsuario As label:
+        Align: =Align.Center
+        BorderStyle: =BorderStyle.None
+        Color: =RGBA(51,65,85,1)
+        Font: =Font.'Segoe UI'
+        FontWeight: =FontWeight.Semibold
+        Height: =30
+        Size: =12
+        Text: ="Usuário: " & User().FullName
+        Width: =450
+        X: =(Parent.Width-Self.Width)/2
+        Y: =470
+        ZIndex: =6
+
+    LblEmail As label:
+        Align: =Align.Center
+        BorderStyle: =BorderStyle.None
+        Color: =RGBA(100,116,139,1)
+        Font: =Font.'Segoe UI'
+        Height: =30
+        Size: =12
+        Text: ="Email: " & User().Email
+        Width: =450
+        X: =(Parent.Width-Self.Width)/2
+        Y: =500
+        ZIndex: =7
+
+    LblPerfil As label:
+        Align: =Align.Center
+        BorderStyle: =BorderStyle.None
+        Color: =RGBA(100,116,139,1)
+        Font: =Font.'Segoe UI'
+        Height: =30
+        Size: =12
+        Text: ="Perfil identificado: " & Coalesce(varPerfil,"Não localizado")
+        Width: =450
+        X: =(Parent.Width-Self.Width)/2
+        Y: =530
+        ZIndex: =8
+
+    BtAtualizarPermissoes As modernButton:
+        BasePaletteColor: =RGBA(30,58,138,1)
+        Height: =42
+        Icon: ="ArrowSync"
+        OnSelect: |-
+            =Set(
+                varUsuarioLogado,
+                LookUp(
+                    ALM_Usuarios,
+                    Email = User().Email &&
+                    Ativo = true
+                )
+            );
+
+            Set(
+                varPerfil,
+                varUsuarioLogado.Perfil.Value
+            );
+
+            Set(
+                varIsAdmin,
+                varPerfil = "Admin" ||
+                varPerfil = "AcessoTotal"
+            );
+
+            Set(
+                varIsAcessoTotal,
+                varPerfil = "AcessoTotal"
+            );
+
+            If(
+                IsBlank(varUsuarioLogado),
+                Notify(
+                    "Usuário não encontrado ou inativo.",
+                    NotificationType.Error
+                ),
+
+                Navigate(
+                    TelaInicialAlmoxarifado,
+                    ScreenTransition.Fade
+                )
+            )
+        Text: ="Atualizar Permissões"
+        Width: =220
+        X: =(Parent.Width-Self.Width)/2-120
+        Y: =610
+        ZIndex: =9
+
+    BtVoltarInicio As modernButton:
+        Appearance: ='ButtonCanvas.Appearance'.Secondary
+        Height: =42
+        Icon: ="Home"
+        OnSelect: |-
+            =Navigate(
+                TelaInicialAlmoxarifado,
+                ScreenTransition.Fade
+            )
+        Text: ="Voltar ao Início"
+        Width: =200
+        X: =(Parent.Width-Self.Width)/2+120
+        Y: =610
+        ZIndex: =10
+
+    TxtDataHora As modernText:
+        Align: =Align.Center
+        Color: =RGBA(148,163,184,1)
+        Height: =25
+        Size: =11
+        Text: =Text(Now(),"dd/mm/yyyy HH:mm")
+        Width: =200
+        X: =(Parent.Width-Self.Width)/2
+        Y: =705
+        ZIndex: =11
+
+    TxtRodape As modernText:
+        Align: =Align.Center
+        Color: =RGBA(148,163,184,1)
+        Height: =25
+        Size: =11
+        Text: ="Almoxarife | v1.1"
+        Width: =200
+        X: =(Parent.Width-Self.Width)/2
+        Y: =730
+        ZIndex: =12

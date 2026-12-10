@@ -1,0 +1,490 @@
+"TelaMovimentações As screen":
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =Set(varMenu,"Movimentações");
+        Concurrent(
+            Refresh(ALM_Movimentacoes),
+            Refresh(ALM_Produtos),
+            Refresh(ALM_Pedidos)
+        );
+        ClearCollect(
+            colMovimentacoes,
+            SortByColumns(ALM_Movimentacoes,"DataMovimentacao",SortOrder.Descending)
+        );
+        Reset(txtBuscaMovimentacao);
+        Reset(ddTipoMovimentacao);
+        Reset(ddPeriodoMovimentacao)
+
+    retCabecalhoMovimentacoes As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =1
+
+    txtHubMovimentacoes As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =38
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =52
+        Y: =5
+        ZIndex: =2
+
+    txtTituloMovimentacoes As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =42
+        Size: =19
+        Text: ="Movimentações"
+        Width: =220
+        Y: =43
+        ZIndex: =3
+
+    txtUsuarioMovimentacoes As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =13
+        Text: =User().FullName
+        Width: =300
+        X: =Parent.Width-325
+        Y: =18
+        ZIndex: =4
+
+    txtPerfilMovimentacoes As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#DFF6DD")
+        Height: =24
+        Size: =11
+        Text: =Coalesce(varPerfil,"Perfil não identificado")
+        Width: =300
+        X: =Parent.Width-325
+        Y: =47
+        ZIndex: =5
+
+    retLateralMovimentacoes As rectangle:
+        BorderStyle: =BorderStyle.None
+        Fill: =Color.White
+        Height: =Parent.Height-90
+        Width: =220
+        Y: =90
+        ZIndex: =6
+
+    sidebarMovimentacoes As groupContainer.verticalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height-180
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =10
+        LayoutMode: =LayoutMode.Auto
+        PaddingLeft: =8
+        PaddingRight: =8
+        PaddingTop: =12
+        Width: =220
+        Y: =90
+        ZIndex: =7
+        btInicioMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Início"); Navigate(TelaInicialAlmoxarifado,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏠 Início"
+            Width: =200
+        btEstoqueMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Estoque"); Navigate(TelaEstoque,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📦 Estoque"
+            Width: =200
+        btBaixaMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Baixa"); Navigate(TelaBaixa,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📤 Baixa"
+            Width: =200
+        btMovimentacoesAtual As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#107C10")
+            Fill: =ColorValue("#E8F5E9")
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            PaddingLeft: =20
+            Text: ="🔄 Movimentações"
+            Width: =200
+        btPedidosMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Pedidos"); Navigate(TelaPedidos,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📝 Pedidos"
+            Visible: =varIsAdmin
+            Width: =200
+        btRomaneioMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Romaneio"); Navigate(TelaRomaneio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📄 Romaneio"
+            Visible: =varIsAdmin
+            Width: =200
+        btFornecedoresMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Fornecedores"); Navigate(TelaFornecedores,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="🏢 Fornecedores"
+            Visible: =varIsAdmin
+            Width: =200
+        btRelatorioMovimentacoes As button:
+            Align: =Align.Left
+            BorderStyle: =BorderStyle.None
+            Color: =ColorValue("#605E5C")
+            Fill: =Color.Transparent
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            HoverFill: =ColorValue("#F3F2F1")
+            OnSelect: =Set(varMenu,"Relatórios"); Navigate(TelaRelatorio,ScreenTransition.Fade)
+            PaddingLeft: =20
+            Text: ="📊 Relatórios"
+            Visible: =varIsAdmin
+            Width: =200
+
+    cntFiltrosMovimentacoes As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =Color.White
+        Height: =112
+        Width: =Parent.Width-260
+        X: =240
+        Y: =105
+        ZIndex: =8
+        txtResumoMovimentacoes As modernText:
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            Size: =18
+            Text: ="Histórico de entradas e saídas"
+            Width: =400
+            X: =20
+            Y: =12
+        txtBuscaMovimentacao As modernTextInput:
+            Appearance: =Appearance.FilledDarker
+            Height: =38
+            Placeholder: ="Buscar produto, usuário, observação ou pedido..."
+            TriggerOutput: =TriggerOutput.Keypress
+            Width: =470
+            X: =20
+            Y: =57
+        ddTipoMovimentacao As modernDropdown:
+            DefaultSelectedItems: =[{Value:"Todos"}]
+            Height: =38
+            ItemDisplayText: =ThisItem.Value
+            Items: =Table({Value:"Todos"},{Value:"Entrada"},{Value:"Saída"})
+            Width: =150
+            X: =505
+            Y: =57
+        ddPeriodoMovimentacao As modernDropdown:
+            DefaultSelectedItems: =[{Value:"30 dias"}]
+            Height: =38
+            ItemDisplayText: =ThisItem.Value
+            Items: =Table({Value:"Hoje"},{Value:"7 dias"},{Value:"30 dias"},{Value:"Todos"})
+            Width: =140
+            X: =670
+            Y: =57
+        btLimparMovimentacao As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="Eraser"
+            OnSelect: =Reset(txtBuscaMovimentacao); Reset(ddTipoMovimentacao); Reset(ddPeriodoMovimentacao)
+            Text: ="Limpar"
+            Width: =105
+            X: =825
+            Y: =57
+        btAtualizarMovimentacao As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            Icon: ="ArrowSync"
+            OnSelect: =Refresh(ALM_Movimentacoes); ClearCollect(colMovimentacoes,SortByColumns(ALM_Movimentacoes,"DataMovimentacao",SortOrder.Descending)); Notify("Movimentações atualizadas.",NotificationType.Success)
+            Text: ="Atualizar"
+            Width: =115
+            X: =Parent.Width-135
+            Y: =12
+
+    cntCardsMovimentacoes As groupContainer.horizontalAutoLayoutContainer:
+        Height: =92
+        LayoutGap: =14
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width-260
+        X: =240
+        Y: =228
+        ZIndex: =9
+        cardMovHoje As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =240
+            lblMovHoje As label:
+                Text: ="Movimentações hoje"
+                X: =16
+                Y: =8
+            valMovHoje As label:
+                Color: =ColorValue("#605E5C")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colMovimentacoes,DateValue(DataMovimentacao)=Today())),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+        cardEntradasHoje As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =240
+            lblEntradasHoje As label:
+                Text: ="Entradas hoje"
+                X: =16
+                Y: =8
+            valEntradasHoje As label:
+                Color: =ColorValue("#107C10")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colMovimentacoes,DateValue(DataMovimentacao)=Today() && TipoMovimentacao.Value="Entrada")),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+        cardSaidasHoje As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =240
+            lblSaidasHoje As label:
+                Text: ="Saídas hoje"
+                X: =16
+                Y: =8
+            valSaidasHoje As label:
+                Color: =ColorValue("#C50F1F")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(CountRows(Filter(colMovimentacoes,DateValue(DataMovimentacao)=Today() && TipoMovimentacao.Value="Saída")),"[$-pt-BR]#,##0")
+                X: =16
+                Y: =40
+        cardQtdHoje As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =Color.White
+            LayoutMinWidth: =280
+            lblQtdHoje As label:
+                Text: ="Quantidade movimentada hoje"
+                Width: =250
+                X: =16
+                Y: =8
+            valQtdHoje As label:
+                Color: =ColorValue("#0078D4")
+                FontWeight: =FontWeight.Bold
+                Size: =22
+                Text: =Text(Sum(Filter(colMovimentacoes,DateValue(DataMovimentacao)=Today()),Quantidade),"[$-pt-BR]#,##0.##")
+                Width: =220
+                X: =16
+                Y: =40
+
+    txtContagemMovimentacoes As modernText:
+        Align: =Align.Right
+        Height: =28
+        Text: =Text(CountRows(galMovimentacoes.AllItems),"[$-pt-BR]#,##0") & " movimentações encontradas"
+        Width: =280
+        X: =Parent.Width-300
+        Y: =327
+        ZIndex: =10
+
+    "galMovimentacoes As gallery.'BrowseLayout_Vertical_ThreeTextVariant_ver5.0'":
+        DelayItemLoading: =true
+        Height: =Parent.Height-385
+        Items: |-
+            =SortByColumns(
+                Filter(
+                    colMovimentacoes,
+                    IsBlank(txtBuscaMovimentacao.Value) ||
+                    StartsWith(Coalesce(Produto.Value,Produto,Título),Trim(txtBuscaMovimentacao.Value)) ||
+                    StartsWith(Coalesce(Responsavel.DisplayName,Responsavel.Email),Trim(txtBuscaMovimentacao.Value)) ||
+                    StartsWith(Coalesce(Observacao,""),Trim(txtBuscaMovimentacao.Value)) ||
+                    StartsWith(Coalesce(PedidoID.Value,""),Trim(txtBuscaMovimentacao.Value)),
+                    ddTipoMovimentacao.Selected.Value="Todos" || TipoMovimentacao.Value=ddTipoMovimentacao.Selected.Value,
+                    ddPeriodoMovimentacao.Selected.Value="Todos" ||
+                    (ddPeriodoMovimentacao.Selected.Value="Hoje" && DateValue(DataMovimentacao)=Today()) ||
+                    (ddPeriodoMovimentacao.Selected.Value="7 dias" && DataMovimentacao>=DateAdd(Today(),-7,TimeUnit.Days)) ||
+                    (ddPeriodoMovimentacao.Selected.Value="30 dias" && DataMovimentacao>=DateAdd(Today(),-30,TimeUnit.Days))
+                ),
+                "DataMovimentacao",SortOrder.Descending
+            )
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        OnSelect: =Set(varMovimentacaoSelecionada,ThisItem); UpdateContext({varMostrarDetalheMovimentacao:true})
+        TemplatePadding: =6
+        TemplateSize: =122
+        Width: =Parent.Width-260
+        X: =240
+        Y: =355
+        ZIndex: =11
+        retCardMovimentacao As rectangle:
+            BorderColor: =ColorValue("#E1DFDD")
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =Parent.TemplateHeight-6
+            OnSelect: =Select(Parent)
+            Width: =Parent.TemplateWidth
+        retTipoMovimentacao As rectangle:
+            Fill: =If(ThisItem.TipoMovimentacao.Value="Entrada",ColorValue("#107C10"),ColorValue("#C50F1F"))
+            Height: =Parent.TemplateHeight-6
+            OnSelect: =Select(Parent)
+            Width: =5
+        lblProdutoMovimentacao As label:
+            FontWeight: =FontWeight.Bold
+            Size: =15
+            Text: =Coalesce(ThisItem.Produto.Value,ThisItem.Produto,ThisItem.Título,"Produto não identificado")
+            Width: =480
+            X: =22
+            Y: =10
+        lblTipoQuantidadeMovimentacao As label:
+            Text: =Coalesce(ThisItem.TipoMovimentacao.Value,"-") & " · " & Text(Coalesce(ThisItem.Quantidade,0),"[$-pt-BR]#,##0.##") & If(IsBlank(ThisItem.TipoUso.Value),""," · " & ThisItem.TipoUso.Value)
+            Width: =500
+            X: =22
+            Y: =40
+        lblResponsavelMovimentacao As label:
+            Color: =ColorValue("#605E5C")
+            Text: ="Responsável: " & Coalesce(ThisItem.Responsavel.DisplayName,ThisItem.Responsavel.Email,"-")
+            Width: =500
+            X: =22
+            Y: =68
+        lblPedidoMovimentacao As label:
+            Color: =ColorValue("#605E5C")
+            Text: ="Pedido: " & Coalesce(ThisItem.PedidoID.Value,"Não vinculado")
+            Width: =350
+            X: =22
+            Y: =94
+        badgeTipoMovimentacao As modernBadge:
+            BasePaletteColor: =If(ThisItem.TipoMovimentacao.Value="Entrada",ColorValue("#107C10"),ColorValue("#C50F1F"))
+            Content: =Coalesce(ThisItem.TipoMovimentacao.Value,"Sem tipo")
+            Width: =95
+            X: =Parent.TemplateWidth-345
+            Y: =18
+        lblDataMovimentacao As label:
+            Align: =Align.Right
+            FontWeight: =FontWeight.Semibold
+            Text: =Text(ThisItem.DataMovimentacao,"[$-pt-BR]dd/mm/yyyy HH:mm")
+            Width: =210
+            X: =Parent.TemplateWidth-260
+            Y: =62
+        icoAbrirMovimentacao As icon.ChevronRight:
+            Icon: =Icon.ChevronRight
+            OnSelect: =Select(Parent)
+            Width: =45
+            X: =Parent.TemplateWidth-50
+            Y: =38
+
+    lblSemMovimentacoes As label:
+        Align: =Align.Center
+        Height: =100
+        Text: ="Nenhuma movimentação encontrada."
+        Visible: =IsEmpty(galMovimentacoes.AllItems)
+        Width: =Parent.Width-300
+        X: =260
+        Y: =440
+        ZIndex: =12
+
+    retOverlayMovimentacao As rectangle:
+        Fill: =RGBA(0,0,0,0.35)
+        Height: =Parent.Height
+        Visible: =varMostrarDetalheMovimentacao
+        Width: =Parent.Width
+        ZIndex: =20
+
+    cntDetalheMovimentacao As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Bold
+        Fill: =Color.White
+        Height: =500
+        Visible: =varMostrarDetalheMovimentacao
+        Width: =560
+        X: =(Parent.Width-Self.Width)/2
+        Y: =(Parent.Height-Self.Height)/2
+        ZIndex: =21
+        lblTituloDetalheMov As label:
+            FontWeight: =FontWeight.Bold
+            Size: =18
+            Text: ="Detalhes da movimentação"
+            Width: =360
+            X: =25
+            Y: =18
+        lblProdutoDetalheMov As label:
+            FontWeight: =FontWeight.Bold
+            Size: =16
+            Text: =Coalesce(varMovimentacaoSelecionada.Produto.Value,varMovimentacaoSelecionada.Produto,varMovimentacaoSelecionada.Título,"Produto não identificado")
+            Width: =500
+            X: =25
+            Y: =65
+        lblDadosDetalheMov As label:
+            Height: =210
+            Text: |-
+                ="Tipo: " & Coalesce(varMovimentacaoSelecionada.TipoMovimentacao.Value,"-") & Char(10) &
+                "Quantidade: " & Text(Coalesce(varMovimentacaoSelecionada.Quantidade,0),"[$-pt-BR]#,##0.##") & Char(10) &
+                "Tipo de uso: " & Coalesce(varMovimentacaoSelecionada.TipoUso.Value,"-") & Char(10) &
+                "Data: " & Text(varMovimentacaoSelecionada.DataMovimentacao,"[$-pt-BR]dd/mm/yyyy HH:mm") & Char(10) &
+                "Responsável: " & Coalesce(varMovimentacaoSelecionada.Responsavel.DisplayName,varMovimentacaoSelecionada.Responsavel.Email,"-") & Char(10) &
+                "Pedido: " & Coalesce(varMovimentacaoSelecionada.PedidoID.Value,"Não vinculado")
+            VerticalAlign: =VerticalAlign.Top
+            Width: =500
+            X: =25
+            Y: =110
+        lblObservacaoDetalheMov As label:
+            FontWeight: =FontWeight.Semibold
+            Text: ="Observação"
+            Width: =180
+            X: =25
+            Y: =325
+        txtObservacaoDetalheMov As label:
+            Fill: =ColorValue("#F8F9FA")
+            Height: =90
+            Text: =Coalesce(varMovimentacaoSelecionada.Observacao,"Sem observação.")
+            VerticalAlign: =VerticalAlign.Top
+            Width: =510
+            X: =25
+            Y: =355
+        btFecharDetalheMov As modernButton:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =38
+            OnSelect: =UpdateContext({varMostrarDetalheMovimentacao:false}); Set(varMovimentacaoSelecionada,Blank())
+            Text: ="Fechar"
+            Width: =110
+            X: =425
+            Y: =450

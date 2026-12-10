@@ -1,0 +1,731 @@
+TelaCadastroItem As screen:
+    Fill: =ColorValue("#F3F2F1")
+    LoadingSpinnerColor: =ColorValue("#107C10")
+    OnVisible: |-
+        =UpdateContext({varTentouSalvar: false, varSalvandoItem: false});
+        If(
+            IsBlank(varItemSelecionado) || IsBlank(varItemSelecionado.ID),
+            NewForm(frmCadastroItem),
+            EditForm(frmCadastroItem)
+        )
+
+    retCabecalhoCadastro As rectangle:
+        BorderStyle: =BorderStyle.None
+        DisplayMode: =DisplayMode.Disabled
+        Fill: =ColorValue("#107C10")
+        Height: =90
+        Width: =Parent.Width
+        ZIndex: =1
+
+    txtTituloCadastro As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =48
+        Size: =22
+        Text: =If(frmCadastroItem.Mode = FormMode.New, "Novo item", "Editar item")
+        Width: =300
+        X: =(Parent.Width - Self.Width) / 2
+        Y: =40
+        ZIndex: =2
+
+    txtHubCadastro As modernText:
+        Align: =Align.Center
+        Color: =Color.White
+        FontWeight: =FontWeight.Bold
+        Height: =38
+        Size: =20
+        Text: ="HUB SP"
+        Width: =115
+        X: =(Parent.Width - Self.Width) / 2
+        Y: =4
+        ZIndex: =3
+
+    btVoltar As modernButton:
+        Appearance: ='ButtonCanvas.Appearance'.Secondary
+        BasePaletteColor: =ColorValue("#FFFFFF")
+        Height: =40
+        Icon: ="ArrowCircleLeft"
+        OnSelect: |-
+            =ResetForm(frmCadastroItem);
+            Set(varItemSelecionado, Blank());
+            Set(varModoEdicao, false);
+            UpdateContext({varTentouSalvar: false, varSalvandoItem: false});
+            Navigate(TelaEstoque, ScreenTransition.Fade)
+        Text: ="Cancelar"
+        Width: =130
+        X: =24
+        Y: =25
+        ZIndex: =4
+
+    txtUsuarioCadastro As modernText:
+        Align: =Align.Right
+        Color: =Color.White
+        FontWeight: =FontWeight.Semibold
+        Height: =28
+        Size: =13
+        Text: =User().FullName
+        Width: =280
+        X: =Parent.Width - 305
+        Y: =18
+        ZIndex: =5
+
+    txtPerfilCadastro As modernText:
+        Align: =Align.Right
+        Color: =ColorValue("#DFF6DD")
+        Height: =24
+        Size: =11
+        Text: =Coalesce(varPerfil, "Perfil não identificado")
+        Width: =280
+        X: =Parent.Width - 305
+        Y: =47
+        ZIndex: =6
+
+    frmCadastroItem As form:
+        BorderColor: =ColorValue("#E1DFDD")
+        DataSource: =ALM_Produtos
+        DefaultMode: =If(IsBlank(varItemSelecionado) || IsBlank(varItemSelecionado.ID), FormMode.New, FormMode.Edit)
+        Fill: =Color.White
+        Height: =Parent.Height - 190
+        Item: =If(IsBlank(varItemSelecionado) || IsBlank(varItemSelecionado.ID), Defaults(ALM_Produtos), varItemSelecionado)
+        NumberOfColumns: =3
+        OnFailure: |-
+            =UpdateContext({varSalvandoItem: false});
+            Notify(
+                "Não foi possível salvar o item. " & Coalesce(Self.Error, "Revise os campos e tente novamente."),
+                NotificationType.Error
+            )
+        OnSuccess: |-
+            =Refresh(ALM_Produtos);
+            ClearCollect(colEstoque, ALM_Produtos);
+            UpdateContext({varTentouSalvar: false, varSalvandoItem: false});
+            Notify(
+                If(varModoEdicao, "Item atualizado com sucesso.", "Item cadastrado com sucesso."),
+                NotificationType.Success
+            );
+            ResetForm(Self);
+            Set(varItemSelecionado, Blank());
+            Set(varModoEdicao, false);
+            Navigate(TelaEstoque, ScreenTransition.Fade)
+        Width: =Parent.Width - 120
+        X: =60
+        Y: =110
+        ZIndex: =7
+
+        cardTitulo As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Title"
+            Default: =ThisItem.Título
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Nome do item"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =Trim(cardValor.Text)
+            Width: =Parent.Width / 3
+            X: =0
+            Y: =0
+            lblcardTitulo As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            cardValor As text:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Trim(Self.Text)), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+                HintText: ="Informe o nome do item"
+                MaxLength: =Parent.MaxLength
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardTitulo As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(Trim(cardValor.Text)), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(Trim(cardValor.Text))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardCodigoSAP As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="CodigoSAP"
+            Default: =ThisItem.CodigoSAP
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Código SAP"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =Trim(DataCardValue7.Text)
+            Width: =Parent.Width / 3
+            X: =1
+            Y: =0
+            lblcardCodigoSAP As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue7 As text:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Trim(Self.Text)), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+            Format: =TextFormat.Text
+                HintText: ="Informe o código SAP"
+                MaxLength: =Parent.MaxLength
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardCodigoSAP As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(Trim(DataCardValue7.Text)), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(Trim(DataCardValue7.Text))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardItemSAP As typedDataCard.textualEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="ItemSAP"
+            Default: =ThisItem.ItemSAP
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Item SAP"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =false
+            Update: =Trim(DataCardValue8.Text)
+            Width: =Parent.Width / 3
+            X: =2
+            Y: =0
+            lblcardItemSAP As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue8 As text:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Trim(Self.Text)), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =Parent.Default
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+            Format: =TextFormat.Text
+                HintText: ="Informe o item SAP, se aplicável"
+                MaxLength: =Parent.MaxLength
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardItemSAP As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(Trim(DataCardValue8.Text)), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(Trim(DataCardValue8.Text))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardGpMercadoria As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="GrupoMercadoria"
+            Default: =ThisItem.GrupoMercadoria
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Grupo de mercadoria"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =DataCardValue9.Selected
+            Width: =Parent.Width / 3
+            X: =0
+            Y: =1
+            lblcardGpMercadoria As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue9 As combobox:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Self.Selected.Value), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["Value"]
+                DisplayMode: =Parent.DisplayMode
+                InputTextPlaceholder: ="Selecionar..."
+                Items: =Choices([@ALM_Produtos].GrupoMercadoria)
+                SearchFields: =["Value"]
+                SelectMultiple: =false
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardGpMercadoria As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(DataCardValue9.Selected.Value), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(DataCardValue9.Selected.Value)) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardTipoUnidade As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="TipoUnidade"
+            Default: =ThisItem.UnidadeMedida
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Unidade de medida"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =DataCardValue10.Selected
+            Width: =Parent.Width / 3
+            X: =1
+            Y: =1
+            lblcardTipoUnidade As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue10 As combobox:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Self.Selected.Value), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["Value"]
+                DisplayMode: =Parent.DisplayMode
+                InputTextPlaceholder: ="Selecionar..."
+                Items: =Choices([@ALM_Produtos].UnidadeMedida)
+                SearchFields: =["Value"]
+                SelectMultiple: =false
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardTipoUnidade As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(DataCardValue10.Selected.Value), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(DataCardValue10.Selected.Value)) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardGiro As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Giro"
+            Default: =ThisItem.Giro
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Giro"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =false
+            Update: =DataCardValue11.Selected
+            Width: =Parent.Width / 3
+            X: =2
+            Y: =1
+            lblcardGiro As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue11 As combobox:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Self.Selected.Value), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["Value"]
+                DisplayMode: =Parent.DisplayMode
+                InputTextPlaceholder: ="Selecionar..."
+                Items: =Choices([@ALM_Produtos].Giro)
+                SearchFields: =["Value"]
+                SelectMultiple: =false
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardGiro As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(DataCardValue11.Selected.Value), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(DataCardValue11.Selected.Value)) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardCurvaABC As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="CurvaABC"
+            Default: =ThisItem.Curva
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Curva ABC"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =false
+            Update: =DataCardValue12.Selected
+            Width: =Parent.Width / 3
+            X: =0
+            Y: =2
+            lblcardCurvaABC As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue12 As combobox:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Self.Selected.Value), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["Value"]
+                DisplayMode: =Parent.DisplayMode
+                InputTextPlaceholder: ="Selecionar..."
+                Items: =Choices([@ALM_Produtos].Curva)
+                SearchFields: =["Value"]
+                SelectMultiple: =false
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardCurvaABC As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(DataCardValue12.Selected.Value), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(DataCardValue12.Selected.Value)) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardEstoqueAtual As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="EstoqueAtual"
+            Default: =ThisItem.EstoqueAtual
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Estoque atual"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =If(IsBlank(Trim(DataCardValue1.Text)), Blank(), Value(DataCardValue1.Text))
+            Width: =Parent.Width / 3
+            X: =1
+            Y: =2
+            lblcardEstoqueAtual As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue1 As text:
+                BorderColor: =If(varTentouSalvar && (Parent.Required && IsBlank(Self.Text) || !IsBlank(Self.Text) && (!IsNumeric(Self.Text) || Value(Self.Text) < 0)), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =If(frmCadastroItem.Mode = FormMode.New && IsBlank(Parent.Default), "0", Text(Parent.Default, "[$-pt-BR]0.##"))
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+                Format: =TextFormat.Number
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardEstoqueAtual As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue1.Text) || !IsBlank(DataCardValue1.Text) && (!IsNumeric(DataCardValue1.Text) || Value(DataCardValue1.Text) < 0)), "Informe um valor maior ou igual a zero.", Parent.Error)
+                Visible: =(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue1.Text) || !IsBlank(DataCardValue1.Text) && (!IsNumeric(DataCardValue1.Text) || Value(DataCardValue1.Text) < 0))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardEstoqueMinimo As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="EstoqueMinimo"
+            Default: =ThisItem.EstoqueMinimo
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Estoque mínimo"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =If(IsBlank(Trim(DataCardValue2.Text)), Blank(), Value(DataCardValue2.Text))
+            Width: =Parent.Width / 3
+            X: =2
+            Y: =2
+            lblcardEstoqueMinimo As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue2 As text:
+                BorderColor: =If(varTentouSalvar && (Parent.Required && IsBlank(Self.Text) || !IsBlank(Self.Text) && (!IsNumeric(Self.Text) || Value(Self.Text) < 0)), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =If(frmCadastroItem.Mode = FormMode.New && IsBlank(Parent.Default), "0", Text(Parent.Default, "[$-pt-BR]0.##"))
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+                Format: =TextFormat.Number
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardEstoqueMinimo As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue2.Text) || !IsBlank(DataCardValue2.Text) && (!IsNumeric(DataCardValue2.Text) || Value(DataCardValue2.Text) < 0)), "Informe um valor maior ou igual a zero.", Parent.Error)
+                Visible: =(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue2.Text) || !IsBlank(DataCardValue2.Text) && (!IsNumeric(DataCardValue2.Text) || Value(DataCardValue2.Text) < 0))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardEstoqueMaximo As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="EstoqueMaximo"
+            Default: =ThisItem.EstoqueMaximo
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Estoque máximo"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =If(IsBlank(Trim(DataCardValue3.Text)), Blank(), Value(DataCardValue3.Text))
+            Width: =Parent.Width / 3
+            X: =0
+            Y: =3
+            lblcardEstoqueMaximo As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue3 As text:
+                BorderColor: =If(varTentouSalvar && (Parent.Required && IsBlank(Self.Text) || !IsBlank(Self.Text) && (!IsNumeric(Self.Text) || Value(Self.Text) < Value(DataCardValue2.Text))), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =If(frmCadastroItem.Mode = FormMode.New && IsBlank(Parent.Default), "0", Text(Parent.Default, "[$-pt-BR]0.##"))
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+                Format: =TextFormat.Number
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardEstoqueMaximo As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue3.Text) || !IsBlank(DataCardValue3.Text) && (!IsNumeric(DataCardValue3.Text) || Value(DataCardValue3.Text) < Value(DataCardValue2.Text))), "O estoque máximo deve ser igual ou maior que o mínimo.", Parent.Error)
+                Visible: =(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue3.Text) || !IsBlank(DataCardValue3.Text) && (!IsNumeric(DataCardValue3.Text) || Value(DataCardValue3.Text) < Value(DataCardValue2.Text)))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardValorUnitario As typedDataCard.numberEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="ValorUnitario"
+            Default: =ThisItem.ValorUnitario
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Valor unitário"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =false
+            Update: =If(IsBlank(Trim(DataCardValue5.Text)), Blank(), Value(DataCardValue5.Text))
+            Width: =Parent.Width / 3
+            X: =1
+            Y: =3
+            lblcardValorUnitario As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue5 As text:
+                BorderColor: =If(varTentouSalvar && (Parent.Required && IsBlank(Self.Text) || !IsBlank(Self.Text) && (!IsNumeric(Self.Text) || Value(Self.Text) < 0)), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                BorderThickness: =1
+                Default: =If(frmCadastroItem.Mode = FormMode.New && IsBlank(Parent.Default), "0", Text(Parent.Default, "[$-pt-BR]0.##"))
+                DelayOutput: =true
+                DisplayMode: =Parent.DisplayMode
+                Font: =Font.'Segoe UI'
+                Format: =TextFormat.Number
+                RadiusBottomLeft: =6
+                RadiusBottomRight: =6
+                RadiusTopLeft: =6
+                RadiusTopRight: =6
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardValorUnitario As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Live: =Live.Assertive
+                Size: =10
+                Text: =If(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue5.Text) || !IsBlank(DataCardValue5.Text) && (!IsNumeric(DataCardValue5.Text) || Value(DataCardValue5.Text) < 0)), "Informe um valor maior ou igual a zero.", Parent.Error)
+                Visible: =(varTentouSalvar && (Parent.Required && IsBlank(DataCardValue5.Text) || !IsBlank(DataCardValue5.Text) && (!IsNumeric(DataCardValue5.Text) || Value(DataCardValue5.Text) < 0))) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardStatusEstoque As typedDataCard.comboBoxEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="StatusEstoque"
+            Default: =ThisItem.Status
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Status do estoque"
+            Fill: =Color.Transparent
+            Height: =112
+            Required: =true
+            Update: =DataCardValue6.Selected
+            Width: =Parent.Width / 3
+            X: =2
+            Y: =3
+            lblcardStatusEstoque As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue6 As combobox:
+                BorderColor: =If(varTentouSalvar && Parent.Required && IsBlank(Self.Selected.Value), ColorValue("#C50F1F"), ColorValue("#A6A6A6"))
+                DefaultSelectedItems: =Parent.Default
+                DisplayFields: =["Value"]
+                DisplayMode: =Parent.DisplayMode
+                InputTextPlaceholder: ="Selecionar..."
+                Items: =Choices([@ALM_Produtos].Status)
+                SearchFields: =["Value"]
+                SelectMultiple: =false
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =40
+            errcardStatusEstoque As label:
+                Color: =ColorValue("#C50F1F")
+                Height: =22
+                Size: =10
+                Text: =If(varTentouSalvar && Parent.Required && IsBlank(DataCardValue6.Selected.Value), "Campo obrigatório.", Parent.Error)
+                Visible: =(varTentouSalvar && Parent.Required && IsBlank(DataCardValue6.Selected.Value)) || !IsBlank(Parent.Error)
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =82
+
+        cardAtivo As typedDataCard.toggleEditCard:
+            BorderStyle: =BorderStyle.None
+            DataField: ="Ativo"
+            Default: =ThisItem.Ativo
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: ="Ativo"
+            Fill: =Color.Transparent
+            Height: =100
+            Required: =false
+            Update: =DataCardValue13.Value
+            Visible: =true
+            Width: =Parent.Width / 3
+            X: =0
+            Y: =4
+            lblCardAtivo As label:
+                Color: =ColorValue("#323130")
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Text: =Parent.DisplayName
+                Width: =Parent.Width - 50
+                X: =25
+                Y: =8
+            DataCardValue13 As toggleSwitch:
+                Default: =If(frmCadastroItem.Mode = FormMode.New, true, Parent.Default)
+                DisplayMode: =Parent.DisplayMode
+                FalseText: ="Inativo"
+                TrueFill: =ColorValue("#107C10")
+                TrueText: ="Ativo"
+                Width: =160
+                X: =25
+                Y: =42
+
+    txtOrientacaoCadastro As modernText:
+        Color: =ColorValue("#605E5C")
+        Height: =30
+        Size: =11
+        Text: ="Os campos obrigatórios devem ser preenchidos. Códigos SAP são armazenados como texto."
+        Width: =700
+        X: =60
+        Y: =Parent.Height - 66
+        ZIndex: =8
+
+    btSalvar As modernButton:
+        BasePaletteColor: =ColorValue("#107C10")
+        DisplayMode: =If(varSalvandoItem, DisplayMode.Disabled, DisplayMode.Edit)
+        Height: =42
+        Icon: ="Save"
+        OnSelect: |-
+            =UpdateContext({varTentouSalvar: true});
+            If(
+                IsBlank(Trim(cardValor.Text)) ||
+                IsBlank(Trim(DataCardValue7.Text)) ||
+                IsBlank(DataCardValue9.Selected.Value) ||
+                IsBlank(DataCardValue10.Selected.Value) ||
+                IsBlank(DataCardValue6.Selected.Value) ||
+                IsBlank(DataCardValue1.Text) || !IsNumeric(DataCardValue1.Text) || Value(DataCardValue1.Text) < 0 ||
+                IsBlank(DataCardValue2.Text) || !IsNumeric(DataCardValue2.Text) || Value(DataCardValue2.Text) < 0 ||
+                IsBlank(DataCardValue3.Text) || !IsNumeric(DataCardValue3.Text) || Value(DataCardValue3.Text) < Value(DataCardValue2.Text) ||
+                (!IsBlank(DataCardValue5.Text) && (!IsNumeric(DataCardValue5.Text) || Value(DataCardValue5.Text) < 0)),
+                Notify("Revise os campos destacados antes de salvar.", NotificationType.Error),
+                UpdateContext({varSalvandoItem: true});
+                SubmitForm(frmCadastroItem)
+            )
+        Text: =If(varSalvandoItem, "Salvando...", "Salvar")
+        Width: =145
+        X: =Parent.Width - 205
+        Y: =Parent.Height - 70
+        ZIndex: =9

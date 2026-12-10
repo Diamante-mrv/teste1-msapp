@@ -1,0 +1,482 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TelaInicialAlmoxarifado:
+    Properties:
+      Fill: =ColorValue("#F3F2F1")
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - retLateralFixa:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(255, 255, 255, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(255, 255, 255, 1)
+            FocusedBorderThickness: =4
+            Height: =Parent.Height
+            HoverFill: =RGBA(0, 120, 212, 1)
+            PressedFill: =RGBA(0, 120, 212, 1)
+            Width: =220
+      - sidebarBarraLateral:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: =588
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            Width: =220
+            Y: =90
+          Children:
+            - btInicio:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Início",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Início",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  OnSelect: |-
+                    =Set(varMenu,"Início") &
+                    Navigate(TelaInicialAlmoxarifado)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="🏠 Início"
+                  Width: =200
+                  X: =40
+                  Y: =40
+            - btEstoque:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Estoque",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Estoque",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  OnSelect: |-
+                    =Set(varMenu,"Estoque") &
+                    Navigate(TelaEstoque)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="📦 Estoque"
+                  Width: =200
+                  X: =40
+                  Y: =40
+            - btBaixa:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Baixa",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Baixa",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  OnSelect: |-
+                    =Set(varMenu,"Baixa") &
+                    Navigate(TelaBaixa)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="📤 Baixa"
+                  Width: =200
+                  X: =40
+                  Y: =40
+            - btPedidos:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Pedidos",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Pedidos",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  OnSelect: |-
+                    =Set(varMenu,"Pedidos") &
+                    Navigate(TelaPedidos)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="📝 Pedidos"
+                  Visible: =varIsAdmin
+                  Width: =200
+                  X: =40
+                  Y: =40
+            - btRomaneio:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Romaneio",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Romaneio",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  OnSelect: |-
+                    =Set(varMenu,"Romaneio") &
+                    Navigate(TelaRomaneio)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="📄 Romaneio"
+                  Visible: =varIsAdmin
+                  Width: =200
+                  X: =40
+                  Y: =40
+            - btFornecedores:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Fornecedores",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Fornecedores",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  OnSelect: |-
+                    =Set(varMenu,"Fornecedores") &
+                    Navigate(TelaFornecedores)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="🏢 Fornecedores"
+                  Visible: =varIsAdmin
+                  Width: =200
+                  X: =40
+                  Y: =40
+            - btRelatorio:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: |-
+                    =If(
+                    varMenu="Relatórios",
+                    ColorValue("#107C10"),
+                    ColorValue("#605E5C")
+                    )
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: |-
+                    =If(
+                    varMenu="Relatórios",
+                    ColorValue("#E8F5E9"),
+                    RGBA(0,0,0,0)
+                    )
+                  Font: =Font.'Segoe UI'
+                  Height: =50
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(46, 43, 43, 1)
+                  HoverFill: =ColorValue("#F3F2F1")
+                  LayoutMaxHeight: =40
+                  LayoutMinHeight: =1
+                  OnSelect: |-
+                    =Set(varMenu,"Relatórios") &
+                    Navigate(TelaRelatorio)
+                  PaddingLeft: =20
+                  PressedBorderColor: =RGBA(255, 255, 255, 1)
+                  PressedColor: =RGBA(16, 124, 16, 1)
+                  PressedFill: =RGBA(243, 242, 241, 1)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Text: |-
+                    ="📊 Relatórios"
+                  Visible: =varIsAdmin
+                  Width: =200
+                  X: =40
+                  Y: =40
+      - retCabeçalho:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(16, 124, 16, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =ColorValue("#107C10")
+            FocusedBorderThickness: =4
+            Height: =90
+            HoverFill: =RGBA(0, 120, 212, 1)
+            PressedFill: =RGBA(0, 120, 212, 1)
+            Width: =1366
+      - txtOlá:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =64
+            Size: =18
+            Text: |-
+              ="Olá," & User().FullName & "! 👋
+              Bem-vindo ao sistema de controle de almoxarifado."
+            Width: =454
+            X: =291
+            Y: =120
+      - txtHTMLContaCabeçalho:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            AutoHeight: =true
+            DisabledBorderColor: =RGBA(161, 159, 157, 1)
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Segoe UI'
+            Height: =90
+            HtmlText: |
+              ="<div style='
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                height: 100%;
+                padding: 0 12px;
+                font-family: Segoe UI, sans-serif;
+              '>
+                <span style='font-size: 22px;'>👤</span>
+                <span style='
+                  font-size: 15px;
+                  font-weight: 600;
+                  color: white;
+                  letter-spacing: 0.4px;
+                '>" & User().FullName & "</span>
+              </div>"
+            Size: =18
+            Width: =339
+            X: =1027
+            Y: =24
+      - txtControleEstoque:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            Color: =Color.White
+            FontWeight: =FontWeight.Bold
+            Height: =48
+            Size: =22
+            Text: ="Controle de Estoque"
+            Width: =220
+            Y: =42
+      - txtHUB SP:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            Color: =Color.White
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            Size: =22
+            Text: ="HUB SP"
+            Width: =115
+            X: =52
+      - txtData:
+          Control: ModernText@1.0.0
+          Properties:
+            Text: |-
+              ="Data: " & Text(
+                  Today(),
+                  "dd/mm/yyyy"
+              )
+            Width: =133
+            X: =1233
+            Y: =736
+      - retConfiguracoes:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(99, 99, 99, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(106, 122, 127, 1)
+            FocusedBorderThickness: =4
+            Height: =90
+            HoverFill: =RGBA(0, 120, 212, 1)
+            PressedFill: =RGBA(0, 120, 212, 1)
+            Width: =220
+            Y: =678
+      - btConfiguracoes:
+          Control: ModernButton@1.0.0
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(26, 24, 24, 1)
+            Height: =38
+            Icon: ="Settings"
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Text: ="Configurações"
+            Width: =172
+            X: =23
+            Y: =704
+      - txtRodape:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            Height: =44
+            Size: =18
+            Text: ="Almoxarife | v1.0"
+            VerticalAlign: =VerticalAlign.Bottom
+            Width: =188
+            X: =608
+            Y: =724
